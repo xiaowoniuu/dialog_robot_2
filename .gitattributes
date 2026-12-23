@@ -1,5 +1,5 @@
-# 统一按文本处理，换行符交给 git 自动判定；源码统一存 LF
-* text=auto
+# 统一按文本处理：仓库内与工作区都用 LF（Windows 全局 core.autocrlf 不会再把源码转成 CRLF）
+* text=auto eol=lf
 
 # Windows 脚本 / Keil 工程保持 CRLF，避免老工具链读不出来
 *.bat  text eol=crlf
