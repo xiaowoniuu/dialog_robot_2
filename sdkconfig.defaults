@@ -1,0 +1,130 @@
+# 桌面对话机器人 · 默认配置（ESP32-S3-WROOM-1-N16R8）
+#
+# 注意：sdkconfig.defaults 只在【还没有 sdkconfig】时生效。
+#       本工程如果已经生成过 sdkconfig（skeleton 阶段编译留下的），
+#       请先删掉 sdkconfig 再 build，或直接 idf.py menuconfig 手工对齐。
+
+# ---------------- Flash：16MB / QIO / 80MHz ----------------
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# 模式选 QIO（本板 N16R8 的 Flash 是四线，QIO 档位依赖 !ESPTOOLPY_OCT_FLASH，成立）。
+# 注意两处容易误读的地方：
+#   1) 烧录时 esptool 命令行/镜像头显示 "Flash mode: dio" 是 IDF 的既定设计，
+#      源码注释原文：we use esptool to flash bootloader in dio mode for QIO/QOUT,
+#      bootloader then upgrades itself to quad mode during initialisation
+#      —— 引导程序初始化后自行升到四线，不代表 QIO 没生效；
+#   2) 关掉 IDF 6.0 新增的"Flash 模式自动探测"是刻意的：该选项是为【Octal Flash】
+#      兼容性设计的（会把模式自动改成 OPI/DIO），并额外占用约 900 字节内部 RAM
+#      （Kconfig help 第 4 条）。本板 Flash 类型确定是四线，故显式选择并关掉探测。
+# 若日后换成 Octal Flash 颗粒：打开 ESPTOOLPY_OCT_FLASH 并把这里恢复 AUTO_DETECT=y。
+# CONFIG_ESPTOOLPY_FLASH_MODE_AUTO_DETECT is not set
+
+# ---------------- PSRAM：N16R8 = 8MB Octal PSRAM ----------------
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+
+# ---------------- CPU 240MHz + 性能优先 ----------------
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# ---------------- 1000Hz tick ----------------
+# 表情 50fps + 触摸 50Hz 采样，1ms 粒度计时更平顺
+CONFIG_FREERTOS_HZ=1000
+
+# ---------------- 日志与栈 ----------------
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=12288
+
+# ---------------- 分区表：必须自定义（见 partitions.csv 里的说明） ----------------
+# esp-sr 的模型要放在独立的 model 分区里，SINGLE_APP_LARGE 没有这个分区；
+# 而且 esp-sr 只在 CONFIG_PARTITION_TABLE_CUSTOM=y 时才会自动生成/烧写
+# build/srmodels/srmodels.bin。
+# ⚠️ 从 SINGLE_APP_LARGE 换过来会让 NVS（含触摸校准）失效 → 烧录后重新校准一次。
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# ---------------- 语音前端的唤醒词选择（esp-sr） ----------------
+# ★本工程要的唤醒词是 "Hi EVE"（伊娃），但 ESP-SR 内置模型里【没有】它 ——
+#   内置的英文唤醒词只有 Hi ESP / Hi Lexin / Hey Ivy / Hey Nova / Hey Hermes /
+#   Hey Buddy / Alexa… 这几个（完整列表见 esp-sr/wakeword_list.md）。
+#   所以这里先选【发音最接近的 heyivy（"Hey Ivy"）】把整条链路跑通，
+#   上线前再按下面第二条路换掉：
+#     ① 先用内置的：直接喊 "Hey Ivy"（也就是把机器人的唤醒词先当"Ivy"用）；
+#     ② 要真正的 "Hi EVE"：走乐鑫的"唤醒词定制"流程拿到 wn9_XXXX.bin，
+#        把模型目录放到工程的 models/ 下，再打开 ESP_SR_EXTERNAL_MODEL_PATH
+#        指向它即可（这样不用改 managed_components，组件重装也不会丢）。
+# ★2026-10-16 改用中文唤醒词 "你好小智"（wn10_nihaoxiaozhi）：
+#   ① 中文模型是【真人语音语料】训练的，而英文那些 _tts2 后缀是【合成语音】训练的，
+#      对真人嗓音明显更严（实测"喊很多次偶尔才中一次"）；
+#   ② wn10 系支持 DET_MODE_95 激进模式，灵敏度还能再上一档（见 app_config.h
+#      的 APP_VOICE_WN_AGGRESSIVE）；
+#   ③ 发音对中文母语者也更好掌握。
+# CONFIG_SR_WN_WN9_HEYIVY_TTS2 is not set
+# ★2026-11-16 从 wn10_nihaoxiaozhi 退回 wn9_nihaoxiaozhi_tts（同一个词"你好小智"）：
+#   现象：wn10 在 IDF 6.0.3 + esp-sr 2.6.0 + esp-dl 3.3.15 下，AFE 创建时
+#   afe_init_wn → wakenetx_create → dl::Model 构造函数第一行就断言
+#     assert failed: block_trim_free (block must be free)
+#   （内部堆在 create 前用 heap_caps_check_integrity_all 验证是"完整 OK"，
+#    且把内部 RAM 抬到 315KB 复现、把其它模块全关掉也复现 → 与内存无关）。
+#   wn9 与 wn10 在 esp-sr 里是不同的 WakeNet 实现，先用 wn9 把链路跑通；
+#   若以后要回 wn10，需要先确认 esp-sr/esp-dl 的新版本是否修了这个崩溃。
+CONFIG_SR_WN_WN9_NIHAOXIAOZHI_TTS=y
+
+# ---------------- 离线命令词：已删除 ----------------
+# 唤醒后不再听"点点头/向左转"这类短命令，MultiNet 模型不打包：
+#   CONFIG_SR_MN_CN_NONE=y
+# ★省下来的分区空间留给唤醒词与后续模型；要恢复命令词需同时回滚
+#   app_voice.c 的命令层（已删除）。
+
+# ---------------- 阶段 8：TLS 缓冲（云端识别的内存前提） ----------------
+# ★为什么要把 IN_CONTENT_LEN 从默认 16KB 降到 4KB：
+#   这块缓冲是【内部 RAM】里按连接分配的（DYNAMIC_BUFFER 没开，握手时一次要
+#   16KB + 4KB ≈ 20KB）。本板内部 RAM 已经很紧 —— AFE 的模型/帧缓冲、WiFi 的
+#   DMA 描述符、语音四个任务的栈全在抢，再加 20KB 的 TLS 缓冲会直接让
+#   esp_wifi_init 分配 rx buffer 失败（症状：malloc buffer fail /
+#   Expected to init 10 rx buffer, actual is 7 / 网络栈启动失败）。
+# ★★ 注意：IN_CONTENT_LEN 保持默认 16384，别改回 4096。
+#   实测改成 4096 后 mbedtls 4 的握手直接返回 -0x0087（PSA_ERROR_INVALID_ARGUMENT），
+#   连 ClientHello 都发不出去。当时压它是为了省内部 RAM，现在显存已经挪到
+#   PSRAM（gfx.c），内部 RAM 有 69KB 富余，没必要再动这个。
+CONFIG_MBEDTLS_SSL_IN_CONTENT_LEN=16384
+CONFIG_MBEDTLS_SSL_OUT_CONTENT_LEN=4096
+
+# 打开 mbedtls 调试输出：`nls tls` 时会把握手每一步打出来（用于定位握手失败）
+CONFIG_MBEDTLS_DEBUG=y
+
+# ---------------- mbedtls 的堆挪到 PSRAM ----------------
+# ★现象：ASR 上传时不时报
+#     mbedtls_ssl_handshake returned -0x2700  （CERT_VERIFY_FAILED）
+#     mbedtls_ssl_handshake returned -0x3000  （X509_FATAL_ERROR）
+#   而同一时间在 PC 上用固件里那两条根证书验服务器，`Verify return code: 0 (ok)`。
+#   证书链、信任锚、有效期都不是问题 —— 问题在于校验过程要现分配内存
+#   （PSA 的 RSA-4096 签名校验、crt_bundle 的 CA 回调 calloc），
+#   内部 RAM 见底时就变成"校验不通过"，错误码完全指错方向。
+# ★本板 8MB PSRAM 基本闲着，跨 WiFi 的那点延迟远小于一次失败重连。
+#   默认值 INTERNAL_MEM_ALLOC 会把握手缓冲全压在内部 RAM（16KB IN + 4KB OUT）。
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+
+# ---------------- 阶段 8：WiFi 缓冲下调（内部 RAM 太紧） ----------------
+# ★STATIC_RX_BUFFER_NUM 是【开机就分配】的内部 RAM：默认 10 × 1600 ≈ 16KB。
+#   本板内部 RAM 已经见底（实测 esp_wifi_init 时只剩 28KB，命令行任务的 8KB 栈
+#   都拿不到），降到 6 ≈ 9.6KB，直接省下 6.4KB。
+# ★DYNAMIC_RX/TX 是按需分配的峰值上限：32 → 16，避免上传 256KB 录音时
+#   tx 缓冲把内部 RAM 顶穿（那会让握手/识别随机失败，很难查）。
+#   本机只跟两个服务器说话，6+16 个缓冲完全够。
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=6
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=16
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=16
+
+# ---------------- 阶段 8：TCP 窗口（HTTPS 吞吐） ----------------
+# ★默认 5760 字节的窗口把吞吐锁死在 7~8 KB/s（实测：ASR 上传 66KB 要 9.6 秒、
+#   TTS 收 160KB 要 19~21 秒，两条链路都是这个速度 —— 典型的"窗口 ÷ RTT"限制）。
+#   5760 → 8192 实测吞吐从 6.9 涨到 14 KB/s，基本线性；这里直接给到 16384。
+# ★与 TLS 的关系：mbedtls 本身要占 16KB(IN)+4KB(OUT)，再加这 32KB 窗口，
+#   内部 RAM（约 67KB 富余）已经很紧。若启动日志出现 ESP_ERR_HTTP_CONNECT
+#   或 "malloc failed"，先把它退回 8192，不要动 TLS 的 CONTENT_LEN
+#   （那个降到 4096 会让 mbedtls 4 握手直接失败，见上面的记录）。
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=16384
+CONFIG_LWIP_TCP_WND_DEFAULT=16384

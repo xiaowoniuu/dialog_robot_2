@@ -1,0 +1,466 @@
+{
+  "appVersion": "1.0.7",
+  "gitHash": "be292848919a4645b7f45aa6c077d37b800257ff",
+  "createTime": 1790175561121,
+  "lastTime": 1790175561121,
+  "version": 6,
+  "name": "总线舵机控制板",
+  "platform": "MDK-ARM",
+  "vendor": "Puya",
+  "serial": "PY32F030",
+  "series": "PY32F030",
+  "chip": "PY32F030K28T6",
+  "firmversion": "V1.5.0",
+  "frameWork": "cortex-m0+",
+  "minstack": "0x200",
+  "minheap": "0x100",
+  "ramSize": "0x2000",
+  "flashSize": "0x10000",
+  "default_firmware_location": true,
+  "custom_firmware_location": "",
+  "library_copy": "all",
+  "data": {
+    "lastTime": 1791981108037,
+    "version": 6,
+    "gpioBindings": {
+      "version": 1,
+      "rows": [
+        {
+          "pinName": "PF4",
+          "locked": true,
+          "source": "manual",
+          "alternates": [
+            "BOOT0"
+          ],
+          "primarySignal": "BOOT0"
+        },
+        {
+          "pinName": "PF2",
+          "locked": true,
+          "source": "manual",
+          "alternates": [
+            "NRST"
+          ],
+          "primarySignal": "NRST"
+        },
+        {
+          "pinName": "PA13",
+          "locked": true,
+          "source": "manual",
+          "alternates": [
+            "SWDIO"
+          ],
+          "primarySignal": "SWDIO"
+        },
+        {
+          "pinName": "PA14",
+          "locked": true,
+          "source": "manual",
+          "alternates": [
+            "SWCLK"
+          ],
+          "primarySignal": "SWCLK"
+        },
+        {
+          "pinName": "PB2",
+          "locked": true,
+          "source": "manual",
+          "alternates": [
+            "USART1_RX"
+          ],
+          "primarySignal": "USART1_RX"
+        },
+        {
+          "pinName": "PF3",
+          "locked": true,
+          "source": "manual",
+          "alternates": [
+            "USART1_TX"
+          ],
+          "primarySignal": "USART1_TX"
+        },
+        {
+          "pinName": "PA7",
+          "locked": true,
+          "source": "manual",
+          "alternates": [
+            "GPIO_EXTI7"
+          ],
+          "primarySignal": "GPIO_EXTI7"
+        },
+        {
+          "pinName": "PA15",
+          "locked": true,
+          "source": "manual",
+          "alternates": [
+            "GPIO_Output"
+          ],
+          "primarySignal": "GPIO_Output"
+        },
+        {
+          "pinName": "PA0",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "ADC1_IN0"
+          ],
+          "primarySignal": "ADC1_IN0"
+        },
+        {
+          "pinName": "PA1",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "ADC1_IN1"
+          ],
+          "primarySignal": "ADC1_IN1"
+        },
+        {
+          "pinName": "PA4",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "ADC1_IN4"
+          ],
+          "primarySignal": "ADC1_IN4"
+        },
+        {
+          "pinName": "PA5",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "ADC1_IN5"
+          ],
+          "primarySignal": "ADC1_IN5"
+        },
+        {
+          "pinName": "PA2",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "ADC1_IN2"
+          ],
+          "primarySignal": "ADC1_IN2"
+        },
+        {
+          "pinName": "PA3",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "ADC1_IN3"
+          ],
+          "primarySignal": "ADC1_IN3"
+        },
+        {
+          "pinName": "PB5",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "TIM3_CH2"
+          ],
+          "primarySignal": "TIM3_CH2"
+        },
+        {
+          "pinName": "PB8",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "TIM16_CH1"
+          ],
+          "primarySignal": "TIM16_CH1"
+        },
+        {
+          "pinName": "PB1",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "TIM3_CH4"
+          ],
+          "primarySignal": "TIM3_CH4"
+        },
+        {
+          "pinName": "PB0",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "TIM3_CH3"
+          ],
+          "primarySignal": "TIM3_CH3"
+        },
+        {
+          "pinName": "PA6",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "TIM3_CH1"
+          ],
+          "primarySignal": "TIM3_CH1"
+        },
+        {
+          "pinName": "PF0",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "TIM14_CH1"
+          ],
+          "primarySignal": "TIM14_CH1"
+        },
+        {
+          "pinName": "PA9",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "TIM1_CH2"
+          ],
+          "primarySignal": "TIM1_CH2"
+        },
+        {
+          "pinName": "PA10",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "TIM1_CH3"
+          ],
+          "primarySignal": "TIM1_CH3"
+        },
+        {
+          "pinName": "PA11",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "TIM1_CH4"
+          ],
+          "primarySignal": "TIM1_CH4"
+        },
+        {
+          "pinName": "PB6",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "I2C1_SCL"
+          ],
+          "primarySignal": "I2C1_SCL"
+        },
+        {
+          "pinName": "PA12",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "I2C1_SDA"
+          ],
+          "primarySignal": "I2C1_SDA"
+        },
+        {
+          "pinName": "PA8",
+          "locked": false,
+          "source": "auto",
+          "alternates": [
+            "TIM1_CH1"
+          ],
+          "primarySignal": "TIM1_CH1"
+        }
+      ]
+    },
+    "value": {
+      "I2C1.MODE.Mode.value": {
+        "type": "global-value",
+        "order": 85,
+        "value": "I2C"
+      },
+      "ADC1.MODE.IN0.value": {
+        "type": "global-value",
+        "order": 2,
+        "value": true
+      },
+      "ADC1.MODE.IN1.value": {
+        "type": "global-value",
+        "order": 3,
+        "value": true
+      },
+      "ADC1.MODE.IN4.value": {
+        "type": "global-value",
+        "order": 4,
+        "value": true
+      },
+      "ADC1.MODE.IN5.value": {
+        "type": "global-value",
+        "order": 5,
+        "value": true
+      },
+      "PB6;I2C1_SCL": {
+        "type": "pins-af",
+        "order": 8
+      },
+      "ADC1.MODE.IN2.value": {
+        "type": "global-value",
+        "order": 10,
+        "value": true
+      },
+      "ADC1.MODE.IN3.value": {
+        "type": "global-value",
+        "order": 11,
+        "value": true
+      },
+      "PA6;TIM3_CH1": {
+        "type": "pins-af",
+        "order": 26
+      },
+      "PA8;TIM1_CH1": {
+        "type": "pins-af",
+        "order": 16
+      },
+      "PA9;TIM1_CH2": {
+        "type": "pins-af",
+        "order": 24
+      },
+      "PA10;TIM1_CH3": {
+        "type": "pins-af",
+        "order": 18
+      },
+      "PA11;TIM1_CH4": {
+        "type": "pins-af",
+        "order": 19
+      },
+      "PB0;TIM3_CH3": {
+        "type": "pins-af",
+        "order": 20
+      },
+      "PB1;TIM3_CH4": {
+        "type": "pins-af",
+        "order": 21
+      },
+      "TIM1.MODE.ClockSource.value": {
+        "type": "global-value",
+        "order": 27,
+        "value": "internal"
+      },
+      "TIM1.MODE.Channel1.value": {
+        "type": "global-value",
+        "order": 93,
+        "value": "pwm_ch"
+      },
+      "TIM1.MODE.Channel2.value": {
+        "type": "global-value",
+        "order": 82,
+        "value": "pwm_ch"
+      },
+      "TIM1.MODE.Channel3.value": {
+        "type": "global-value",
+        "order": 83,
+        "value": "pwm_ch"
+      },
+      "TIM1.MODE.Channel4.value": {
+        "type": "global-value",
+        "order": 84,
+        "value": "pwm_ch"
+      },
+      "TIM3.MODE.ClockSource.value": {
+        "type": "global-value",
+        "order": 40,
+        "value": "internal"
+      },
+      "TIM3.MODE.Channel1.value": {
+        "type": "global-value",
+        "order": 80,
+        "value": "pwm_ch"
+      },
+      "TIM3.MODE.Channel2.value": {
+        "type": "global-value",
+        "order": 46,
+        "value": "pwm_ch"
+      },
+      "TIM3.MODE.Channel3.value": {
+        "type": "global-value",
+        "order": 79,
+        "value": "pwm_ch"
+      },
+      "TIM3.MODE.Channel4.value": {
+        "type": "global-value",
+        "order": 78,
+        "value": "pwm_ch"
+      },
+      "TIM14.MODE.Activated.value": {
+        "type": "global-value",
+        "order": 49,
+        "value": true
+      },
+      "TIM14.MODE.Channel1.value": {
+        "type": "global-value",
+        "order": 81,
+        "value": "pwm_ch"
+      },
+      "TIM16.MODE.Activated.value": {
+        "type": "global-value",
+        "order": 51,
+        "value": true
+      },
+      "TIM16.MODE.Channel1.value": {
+        "type": "global-value",
+        "order": 52,
+        "value": "pwm_ch"
+      },
+      "TIM17.MODE.Activated.value": {
+        "type": "global-value",
+        "order": 68,
+        "value": true
+      },
+      "PF0;TIM14_CH1": {
+        "type": "pins-af",
+        "order": 55
+      },
+      "PF4;BOOT0": {
+        "type": "pins-af",
+        "order": 88
+      },
+      "PF2;NRST": {
+        "type": "pins-af",
+        "order": 89
+      },
+      "PA13;SWDIO": {
+        "type": "pins-af",
+        "order": 94
+      },
+      "PA14;SWCLK": {
+        "type": "pins-af",
+        "order": 95
+      },
+      "PA7;GPIO_EXTI7": {
+        "type": "pins-af",
+        "order": 100
+      },
+      "PB2;USART1_RX": {
+        "type": "pins-af",
+        "order": 98
+      },
+      "PF3;USART1_TX": {
+        "type": "pins-af",
+        "order": 99
+      },
+      "PA15;GPIO_Output": {
+        "type": "pins-af",
+        "order": 102
+      },
+      "APB_DIV": {
+        "type": "clock-value",
+        "order": 108,
+        "value": "div1"
+      },
+      "HSI_CLK": {
+        "type": "clock-value",
+        "order": 105,
+        "value": 24000000
+      },
+      "AHB_DIV": {
+        "type": "clock-value",
+        "order": 112,
+        "value": "div1"
+      },
+      "SYS_CLK_SEL": {
+        "type": "clock-value",
+        "order": 111,
+        "value": "PLL"
+      }
+    }
+  },
+  "templateVersion": 3
+}

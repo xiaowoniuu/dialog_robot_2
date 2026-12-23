@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 模型查看器</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #eceef0; color: #26303a;
+    font: 14px/1.5 "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+    -webkit-user-select: none; user-select: none;
+  }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+  #ui { position: fixed; inset: 0; pointer-events: none; }
+  #ui > * { pointer-events: auto; }
+
+  /* ---------- 顶部 ---------- */
+  .topbar {
+    position: absolute; left: 18px; top: 18px; z-index: 3;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn {
+    appearance: none; border: 1px solid #d8dde3; background: #fff; color: #2b3640;
+    padding: 8px 16px; border-radius: 999px; font: inherit; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(38, 48, 58, .08); transition: .15s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: #b9c2cc; box-shadow: 0 4px 14px rgba(38, 48, 58, .12); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: #ff6b00; border-color: #ff6b00; color: #fff; }
+  .btn.primary:hover { background: #f26100; border-color: #f26100; }
+  .meta {
+    margin-left: 6px; padding: 6px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, .72); color: #5d6a77;
+    font-size: 12px; font-variant-numeric: tabular-nums;
+    max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .meta:empty { display: none; }
+
+  /* ---------- 空状态 ---------- */
+  .hint {
+    position: absolute; inset: 0; z-index: 1; display: grid; place-items: center;
+    transition: opacity .2s; background: radial-gradient(circle at 50% 45%, #f4f6f8, #eceef0 70%);
+  }
+  .hint.hide { opacity: 0; pointer-events: none; }
+  .hint-box { text-align: center; }
+  .hint-title { font-size: 20px; font-weight: 600; color: #37424e; }
+  .hint-sub { margin: 8px 0 18px; color: #8b97a3; font-size: 13px; letter-spacing: .3px; }
+
+  /* ---------- 底部胶囊工具条 ---------- */
+  .dock {
+    position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 3;
+    display: flex; align-items: center; gap: 2px; padding: 6px;
+    background: #fff; border-radius: 999px;
+    box-shadow: 0 8px 30px rgba(38, 48, 58, .14);
+  }
+  .dock-btn {
+    appearance: none; border: 0; background: transparent; color: #5d6a77;
+    font: inherit; font-size: 13px; padding: 9px 15px; border-radius: 999px;
+    cursor: pointer; transition: .15s; white-space: nowrap;
+  }
+  .dock-btn:hover { background: #f1f4f7; color: #2b3640; }
+  .dock-btn.on { background: #fff2e6; color: #e86100; font-weight: 600; }
+
+  /* ---------- 忙碌 / 提示 ---------- */
+  .busy {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border-radius: 12px; background: rgba(255, 255, 255, .96);
+    box-shadow: 0 10px 34px rgba(38, 48, 58, .18); font-size: 13px; color: #37424e;
+  }
+  .busy.hide { display: none; }
+  .spinner {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid #ffd0aa; border-top-color: #ff6b00;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .toast {
+    position: absolute; left: 50%; bottom: 96px; transform: translate(-50%, 10px); z-index: 6;
+    max-width: 70vw; padding: 10px 18px; border-radius: 10px;
+    background: #2b3640; color: #fff; font-size: 13px;
+    opacity: 0; pointer-events: none; transition: .25s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.err { background: #c0392b; }
+
+  /* 拖放高亮 */
+  body.drop::after {
+    content: ''; position: fixed; inset: 10px; border: 2px dashed #ff6b00;
+    border-radius: 14px; pointer-events: none;
+  }
+</style>
+
+<!-- three.js：本地 vendor/ 或 CDN（由 view3d.py 按 --offline 替换） -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "__THREE_BASE__build/three.module.js",
+    "three/addons/": "__THREE_BASE__examples/jsm/"
+  }
+}
+</script>
+<!-- occt-import-js：浏览器里的 OpenCASCADE（STEP/IGES/BREP → 三角网格） -->
+<script src="__OCCT_SRC__"></script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="ui">
+  <div class="topbar">
+    <button class="btn primary" id="btn-open">上传模型</button>
+    <button class="btn" id="btn-clear">清空</button>
+    <span class="meta" id="meta"></span>
+  </div>
+
+  <div class="hint" id="hint">
+    <div class="hint-box">
+      <div class="hint-title">把 3D 模型拖进来</div>
+      <div class="hint-sub">STEP / STP · IGES / IGS · BREP · STL · OBJ · GLB</div>
+      <button class="btn primary" id="btn-open2">选择文件</button>
+    </div>
+  </div>
+
+  <div class="dock">
+    <button class="dock-btn" data-act="home">回到原点</button>
+    <button class="dock-btn" data-act="wire">线框</button>
+    <button class="dock-btn" data-act="box">包围盒</button>
+    <button class="dock-btn" data-act="spin">自动旋转</button>
+    <button class="dock-btn" data-act="grid">网格</button>
+    <button class="dock-btn" data-act="zup">Z 轴朝上</button>
+  </div>
+
+  <div class="busy hide" id="busy"><span class="spinner"></span><span id="busy-text">解析中…</span></div>
+  <div class="toast" id="toast"></div>
+
+  <input type="file" id="file" hidden
+         accept=".step,.stp,.iges,.igs,.brep,.stl,.obj,.glb,.gltf">
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

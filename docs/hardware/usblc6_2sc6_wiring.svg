@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1120" viewBox="0 0 1480 1120"
+     font-family="'Microsoft YaHei','Segoe UI',sans-serif">
+
+  <defs>
+    <marker id="arB" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#1565c0"/>
+    </marker>
+    <g id="gnd">
+      <line x1="-13" y1="0" x2="13" y2="0" stroke="#616161" stroke-width="2.4"/>
+      <line x1="-8"  y1="6" x2="8"  y2="6" stroke="#616161" stroke-width="2.4"/>
+      <line x1="-3"  y1="12" x2="3" y2="12" stroke="#616161" stroke-width="2.4"/>
+    </g>
+    <g id="cap">
+      <line x1="-15" y1="0" x2="15" y2="0" stroke="#c62828" stroke-width="2.6"/>
+      <line x1="-15" y1="9" x2="15" y2="9" stroke="#c62828" stroke-width="2.6"/>
+    </g>
+    <g id="dio">
+      <polygon points="0,-18 -14,14 14,14" fill="#b2dfdb" stroke="#00695c" stroke-width="2"/>
+      <line x1="-14" y1="-18" x2="14" y2="-18" stroke="#00695c" stroke-width="2.6"/>
+    </g>
+  </defs>
+
+  <rect width="1480" height="1120" fill="#f7f9fb"/>
+
+  <text x="740" y="42" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a237e">
+    USBLC6-2SC6 接线图与工作原理
+  </text>
+  <text x="740" y="68" text-anchor="middle" font-size="12" fill="#546e7a">
+    一颗器件保护 D+ 和 D- 两条线：每路对 VBUS、对 GND 各一只二极管，双向钳位；数据线从器件中「穿」过去
+  </text>
+
+  <!-- ==================== ① 主接线 ==================== -->
+  <rect x="40" y="95" width="1400" height="470" rx="12" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.5"/>
+  <text x="60" y="128" font-size="13" font-weight="bold" fill="#1a237e">
+    ① 接法：连接器 -- USBLC6 --> U4（穿线式，器件紧贴线缆入口）
+  </text>
+
+  <!-- 连接器 -->
+  <rect x="105" y="160" width="175" height="300" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+  <text x="192" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#0d47a1">J1</text>
+  <text x="192" y="214" text-anchor="middle" font-size="12" fill="#0d47a1">Type-C ②</text>
+  <text x="192" y="234" text-anchor="middle" font-size="9.5" fill="#546e7a">（或 USB-A 座）</text>
+  <text x="192" y="300" text-anchor="middle" font-size="9" fill="#c62828">VBUS → +5V_USB</text>
+  <text x="192" y="322" text-anchor="middle" font-size="9" fill="#546e7a">CC1/CC2 各 5.1k 下拉</text>
+  <text x="192" y="430" text-anchor="middle" font-size="9" fill="#546e7a">线缆入口 = 静电入口</text>
+
+  <!-- 连接器 -> ESD -->
+  <line x1="280" y1="220" x2="470" y2="220" stroke="#1565c0" stroke-width="3"/>
+  <line x1="280" y1="400" x2="470" y2="400" stroke="#1565c0" stroke-width="3"/>
+  <text x="375" y="210" text-anchor="middle" font-size="10" fill="#1565c0">C_USB D+（A6/B6）</text>
+  <text x="375" y="390" text-anchor="middle" font-size="10" fill="#1565c0">C_USB D-（A7/B7）</text>
+
+  <!-- ESD 器件 -->
+  <text x="610" y="150" text-anchor="middle" font-size="13" font-weight="bold" fill="#00695c">USBLC6-2SC6</text>
+  <text x="610" y="168" text-anchor="middle" font-size="9" fill="#455a64">SOT-23-6L · 2 路 · 5V 双向 ESD</text>
+  <rect x="500" y="180" width="220" height="250" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+
+  <line x1="470" y1="220" x2="500" y2="220" stroke="#00695c" stroke-width="2.2"/>
+  <line x1="470" y1="300" x2="500" y2="300" stroke="#616161" stroke-width="2.2"/>
+  <line x1="470" y1="400" x2="500" y2="400" stroke="#00695c" stroke-width="2.2"/>
+  <line x1="720" y1="220" x2="750" y2="220" stroke="#00695c" stroke-width="2.2"/>
+  <line x1="720" y1="300" x2="750" y2="300" stroke="#c62828" stroke-width="2.2"/>
+  <line x1="720" y1="400" x2="750" y2="400" stroke="#00695c" stroke-width="2.2"/>
+
+  <text x="508" y="224" font-size="9" fill="#00695c" font-weight="bold">1</text>
+  <text x="508" y="304" font-size="9" fill="#616161" font-weight="bold">2</text>
+  <text x="508" y="404" font-size="9" fill="#00695c" font-weight="bold">3</text>
+  <text x="712" y="224" text-anchor="end" font-size="9" fill="#00695c" font-weight="bold">6</text>
+  <text x="712" y="304" text-anchor="end" font-size="9" fill="#c62828" font-weight="bold">5</text>
+  <text x="712" y="404" text-anchor="end" font-size="9" fill="#00695c" font-weight="bold">4</text>
+
+  <text x="526" y="224" font-size="11" font-weight="bold" fill="#004d40">I/O1</text>
+  <text x="526" y="304" font-size="11" font-weight="bold" fill="#424242">GND</text>
+  <text x="526" y="404" font-size="11" font-weight="bold" fill="#004d40">I/O2</text>
+  <text x="694" y="224" text-anchor="end" font-size="11" font-weight="bold" fill="#004d40">I/O1</text>
+  <text x="694" y="304" text-anchor="end" font-size="11" font-weight="bold" fill="#b71c1c">VBUS</text>
+  <text x="694" y="404" text-anchor="end" font-size="11" font-weight="bold" fill="#004d40">I/O2</text>
+
+  <text x="610" y="452" text-anchor="middle" font-size="9" fill="#00695c">
+    pin1 与 pin6 内部相连、pin3 与 pin4 内部相连
+  </text>
+
+  <!-- pin2 GND（向左横出的地符号） -->
+  <line x1="470" y1="300" x2="440" y2="300" stroke="#616161" stroke-width="2.6"/>
+  <g transform="translate(440,300) rotate(90)"><use href="#gnd"/></g>
+
+  <!-- pin5 VBUS -->
+  <line x1="750" y1="300" x2="830" y2="300" stroke="#c62828" stroke-width="2.6"/>
+  <circle cx="795" cy="300" r="3.6" fill="#c62828"/>
+  <line x1="795" y1="300" x2="795" y2="332" stroke="#c62828" stroke-width="2.2"/>
+  <use href="#cap" transform="translate(795,332)"/>
+  <line x1="795" y1="341" x2="795" y2="358" stroke="#616161" stroke-width="2.2"/>
+  <g transform="translate(795,358)"><use href="#gnd"/></g>
+  <text x="838" y="305" font-size="10.5" fill="#c62828" font-weight="bold">+5V_USB</text>
+  <text x="816" y="330" font-size="9" fill="#c62828">100nF</text>
+
+  <!-- ESD -> U4 -->
+  <line x1="750" y1="220" x2="880" y2="220" stroke="#1565c0" stroke-width="3"/>
+  <line x1="750" y1="400" x2="880" y2="400" stroke="#1565c0" stroke-width="3"/>
+  <text x="815" y="210" text-anchor="middle" font-size="10" fill="#1565c0">C_USB D+</text>
+  <text x="815" y="390" text-anchor="middle" font-size="10" fill="#1565c0">C_USB D-</text>
+
+  <!-- U4 -->
+  <rect x="880" y="160" width="200" height="300" rx="8" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.8"/>
+  <text x="980" y="192" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">U4</text>
+  <text x="980" y="212" text-anchor="middle" font-size="11" fill="#283593">TS3USB221A</text>
+  <text x="892" y="242" font-size="10" fill="#283593">pin1  ·  1D+</text>
+  <text x="892" y="422" font-size="10" fill="#283593">pin2  ·  1D-</text>
+  <text x="980" y="322" text-anchor="middle" font-size="8.5" fill="#5c6bc0">共模侧接 ESP32</text>
+
+  <!-- U4 -> ESP32 -->
+  <line x1="1080" y1="220" x2="1165" y2="220" stroke="#1565c0" stroke-width="2.6" marker-end="url(#arB)"/>
+  <line x1="1080" y1="400" x2="1165" y2="400" stroke="#1565c0" stroke-width="2.6" marker-end="url(#arB)"/>
+  <text x="1122" y="212" text-anchor="middle" font-size="9" fill="#3949ab">CO+ (8)</text>
+  <text x="1122" y="392" text-anchor="middle" font-size="9" fill="#3949ab">CO- (7)</text>
+
+  <!-- ESP32 -->
+  <rect x="1170" y="170" width="180" height="280" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.8"/>
+  <text x="1260" y="202" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">ESP32-S3</text>
+  <text x="1260" y="228" text-anchor="middle" font-size="10" fill="#4a148c">GPIO20 = D+</text>
+  <text x="1260" y="408" text-anchor="middle" font-size="10" fill="#4a148c">GPIO19 = D-</text>
+  <text x="1260" y="320" text-anchor="middle" font-size="9" fill="#7b1fa2">USB-OTG</text>
+
+  <!-- ==================== ② 内部等效 ==================== -->
+  <rect x="40" y="590" width="650" height="450" rx="12" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.5"/>
+  <text x="60" y="622" font-size="13" font-weight="bold" fill="#1a237e">
+    ② 内部等效：每路两只二极管，对 VBUS / 对 GND 双向钳位
+  </text>
+
+  <line x1="110" y1="680" x2="590" y2="680" stroke="#c62828" stroke-width="2.4"/>
+  <text x="112" y="671" font-size="9.5" fill="#c62828">VBUS  pin5</text>
+  <line x1="110" y1="950" x2="590" y2="950" stroke="#616161" stroke-width="2.4"/>
+  <text x="112" y="968" font-size="9.5" fill="#616161">GND  pin2</text>
+
+  <!-- 通道 1 (x=290) -->
+  <line x1="290" y1="680" x2="290" y2="712" stroke="#37474f" stroke-width="2"/>
+  <use href="#dio" transform="translate(290,730)"/>
+  <line x1="290" y1="744" x2="290" y2="810" stroke="#37474f" stroke-width="2"/>
+  <circle cx="290" cy="810" r="3.6" fill="#1565c0"/>
+  <line x1="290" y1="810" x2="290" y2="834" stroke="#37474f" stroke-width="2"/>
+  <use href="#dio" transform="translate(290,852)"/>
+  <line x1="290" y1="866" x2="290" y2="950" stroke="#37474f" stroke-width="2"/>
+  <circle cx="290" cy="680" r="3.2" fill="#c62828"/>
+  <circle cx="290" cy="950" r="3.2" fill="#616161"/>
+
+  <!-- 通道 2 (x=450) -->
+  <line x1="450" y1="680" x2="450" y2="712" stroke="#37474f" stroke-width="2"/>
+  <use href="#dio" transform="translate(450,730)"/>
+  <line x1="450" y1="744" x2="450" y2="810" stroke="#37474f" stroke-width="2"/>
+  <circle cx="450" cy="810" r="3.6" fill="#1565c0"/>
+  <line x1="450" y1="810" x2="450" y2="834" stroke="#37474f" stroke-width="2"/>
+  <use href="#dio" transform="translate(450,852)"/>
+  <line x1="450" y1="866" x2="450" y2="950" stroke="#37474f" stroke-width="2"/>
+  <circle cx="450" cy="680" r="3.2" fill="#c62828"/>
+  <circle cx="450" cy="950" r="3.2" fill="#616161"/>
+
+  <!-- 引出线 -->
+  <line x1="290" y1="810" x2="150" y2="810" stroke="#1565c0" stroke-width="2.4"/>
+  <text x="145" y="802" text-anchor="end" font-size="9.5" fill="#00695c" font-weight="bold">I/O1  (1 / 6)</text>
+  <text x="145" y="826" text-anchor="end" font-size="9.5" fill="#1565c0">C_USB D+</text>
+
+  <line x1="450" y1="810" x2="600" y2="810" stroke="#1565c0" stroke-width="2.4"/>
+  <text x="605" y="802" font-size="9.5" fill="#00695c" font-weight="bold">I/O2  (3 / 4)</text>
+  <text x="605" y="826" font-size="9.5" fill="#1565c0">C_USB D-</text>
+
+  <text x="60" y="995" font-size="10" fill="#37474f">
+    正向脉冲：上管正偏 → 灌进 VBUS 轨，由 VBUS 上的 100nF 吸收
+  </text>
+  <text x="60" y="1017" font-size="10" fill="#37474f">
+    负向脉冲：下管正偏 → 灌进 GND；平时四只二极管全截止，线上只剩 0.5pF
+  </text>
+
+  <!-- ==================== ③ 波形 ==================== -->
+  <rect x="710" y="590" width="320" height="450" rx="12" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.5"/>
+  <text x="730" y="622" font-size="13" font-weight="bold" fill="#1a237e">③ 它做了什么</text>
+
+  <line x1="760" y1="660" x2="760" y2="940" stroke="#90a4ae" stroke-width="1.6"/>
+  <line x1="760" y1="940" x2="1010" y2="940" stroke="#90a4ae" stroke-width="1.6"/>
+
+  <line x1="760" y1="730" x2="1010" y2="730" stroke="#2e7d32" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <text x="1005" y="724" text-anchor="end" font-size="9" fill="#2e7d32">钳位 ≈14V</text>
+
+  <polyline points="790,920 822,920 840,672 858,920 920,920"
+            fill="none" stroke="#d32f2f" stroke-width="2"/>
+  <line x1="834" y1="730" x2="864" y2="730" stroke="#2e7d32" stroke-width="3.4"/>
+
+  <text x="840" y="662" text-anchor="middle" font-size="9" fill="#d32f2f">±8kV</text>
+
+  <text x="730" y="975" font-size="9" fill="#d32f2f">红：线缆上的静电脉冲（±8kV 接触放电）</text>
+  <text x="730" y="997" font-size="9" fill="#2e7d32">绿：芯片引脚被钳在 14V 以内</text>
+  <text x="730" y="1019" font-size="9" fill="#546e7a">平时只挂 0.5pF，不影响 12Mbps 全速</text>
+
+  <!-- ==================== ④ 参数 ==================== -->
+  <rect x="1050" y="590" width="390" height="450" rx="12" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.5"/>
+  <text x="1070" y="622" font-size="13" font-weight="bold" fill="#1a237e">④ 参数与布线要点</text>
+
+  <text x="1070" y="652" font-size="9.5" fill="#455a64">封装</text>
+  <text x="1235" y="652" font-size="9.5" font-weight="bold" fill="#1a237e">SOT-23-6L</text>
+  <text x="1070" y="675" font-size="9.5" fill="#455a64">通道</text>
+  <text x="1235" y="675" font-size="9.5" font-weight="bold" fill="#1a237e">2 路（D+ / D-）</text>
+  <text x="1070" y="698" font-size="9.5" fill="#455a64">VRWM</text>
+  <text x="1235" y="698" font-size="9.5" font-weight="bold" fill="#1a237e">5V</text>
+  <text x="1070" y="721" font-size="9.5" fill="#455a64">VBR (min)</text>
+  <text x="1235" y="721" font-size="9.5" font-weight="bold" fill="#1a237e">6V</text>
+  <text x="1070" y="744" font-size="9.5" fill="#455a64">Vclamp</text>
+  <text x="1235" y="744" font-size="9.5" font-weight="bold" fill="#1a237e">14V @ Ipp 6A</text>
+  <text x="1070" y="767" font-size="9.5" fill="#455a64">Cj</text>
+  <text x="1235" y="767" font-size="9.5" font-weight="bold" fill="#1a237e">0.5pF typ / 0.8pF max</text>
+  <text x="1070" y="790" font-size="9.5" fill="#455a64">标准</text>
+  <text x="1235" y="790" font-size="9.5" font-weight="bold" fill="#1a237e">IEC 61000-4-2 level 4</text>
+
+  <line x1="1070" y1="806" x2="1420" y2="806" stroke="#eceff1" stroke-width="1.4"/>
+
+  <text x="1070" y="832" font-size="9.5" fill="#37474f">① 放在线缆入口、U4 之前，越靠连接器越好</text>
+  <text x="1070" y="857" font-size="9.5" fill="#37474f">② pin5 必须接该口 VBUS，不能悬空；就地并 100nF</text>
+  <text x="1070" y="882" font-size="9.5" fill="#37474f">③ pin2 走最短路径进地平面，多打几个过孔</text>
+  <text x="1070" y="907" font-size="9.5" fill="#37474f">④ 走线「穿」过器件：pin1 进 / pin6 出，pin3 进 / pin4 出</text>
+  <text x="1070" y="932" font-size="9.5" fill="#37474f">⑤ 摄像头侧（USB-A）同样一颗，pin5 接 +5V_USBA</text>
+  <text x="1070" y="957" font-size="9.5" fill="#37474f">⑥ 要保护 CC1/CC2 就换 4 通道的 USBLC6-4SC6</text>
+
+  <text x="740" y="1078" text-anchor="middle" font-size="9.5" fill="#90a4ae">
+    C5261088 · HXY USBLC6-2SC6 · 用于 dialog_robot_2 的 USB 调试口 / 摄像头切换链路
+  </text>
+</svg>

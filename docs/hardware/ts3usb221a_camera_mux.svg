@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1120" viewBox="0 0 1500 1120"
+     font-family="'Microsoft YaHei','Segoe UI',sans-serif">
+
+  <defs>
+    <marker id="arB" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#1565c0"/>
+    </marker>
+    <marker id="arR" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#d32f2f"/>
+    </marker>
+    <g id="gnd">
+      <line x1="-12" y1="0" x2="12" y2="0" stroke="#616161" stroke-width="2.4"/>
+      <line x1="-7" y1="6" x2="7" y2="6" stroke="#616161" stroke-width="2.4"/>
+      <line x1="-2" y1="12" x2="2" y2="12" stroke="#616161" stroke-width="2.4"/>
+    </g>
+    <g id="cap">
+      <line x1="-16" y1="0" x2="16" y2="0" stroke="#455a64" stroke-width="2.6"/>
+      <line x1="-16" y1="9" x2="16" y2="9" stroke="#455a64" stroke-width="2.6"/>
+    </g>
+  </defs>
+
+  <rect width="1500" height="1120" fill="#f7f9fb"/>
+
+  <text x="750" y="40" text-anchor="middle" font-size="25" font-weight="bold" fill="#1a237e">
+    TS3USB221A · 调试口 / USB 摄像头切换电路
+  </text>
+  <text x="750" y="66" text-anchor="middle" font-size="13" fill="#546e7a">
+    ESP32-S3 只有一套 USB 引脚，用 2:1 MUX 在「接 PC 调试」和「接 USB 摄像头」之间切换
+  </text>
+
+  <!-- ===== ESP32 ===== -->
+  <rect x="50" y="150" width="180" height="170" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+  <text x="140" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a148c">ESP32-S3</text>
+  <line x1="70" y1="192" x2="210" y2="192" stroke="#ce93d8" stroke-width="1.3"/>
+  <text x="140" y="220" text-anchor="middle" font-size="11" fill="#4a148c">GPIO20  D+</text>
+  <text x="140" y="250" text-anchor="middle" font-size="11" fill="#4a148c">GPIO19  D−</text>
+  <text x="140" y="288" text-anchor="middle" font-size="9" fill="#7b1fa2">USB-OTG</text>
+  <text x="140" y="304" text-anchor="middle" font-size="9" fill="#7b1fa2">主机 / 设备</text>
+
+  <line x1="230" y1="215" x2="398" y2="215" stroke="#1565c0" stroke-width="3"/>
+  <line x1="230" y1="245" x2="398" y2="245" stroke="#1565c0" stroke-width="3"/>
+
+  <!-- ===== U4 TS3USB221A ===== -->
+  <rect x="400" y="120" width="260" height="400" rx="10" fill="#e8eaf6" stroke="#3949ab" stroke-width="2.2"/>
+  <text x="530" y="152" text-anchor="middle" font-size="14" font-weight="bold" fill="#283593">U4</text>
+  <text x="530" y="174" text-anchor="middle" font-size="13" font-weight="bold" fill="#283593">TS3USB221A</text>
+  <text x="530" y="194" text-anchor="middle" font-size="9" fill="#5c6bc0">UQFN-10 / 2:1 USB MUX</text>
+
+  <!-- 左引脚 -->
+  <text x="392" y="219" text-anchor="end" font-size="10" fill="#283593">8</text>
+  <text x="410" y="219" font-size="11" font-weight="bold" fill="#283593">D+</text>
+  <text x="392" y="249" text-anchor="end" font-size="10" fill="#283593">7</text>
+  <text x="410" y="249" font-size="11" font-weight="bold" fill="#283593">D−</text>
+
+  <!-- 右引脚 -->
+  <text x="650" y="204" text-anchor="end" font-size="11" font-weight="bold" fill="#283593">1D+</text>
+  <text x="668" y="204" font-size="10" fill="#283593">1</text>
+  <text x="650" y="234" text-anchor="end" font-size="11" font-weight="bold" fill="#283593">1D−</text>
+  <text x="668" y="234" font-size="10" fill="#283593">2</text>
+  <text x="650" y="344" text-anchor="end" font-size="11" font-weight="bold" fill="#283593">2D+</text>
+  <text x="668" y="344" font-size="10" fill="#283593">3</text>
+  <text x="650" y="374" text-anchor="end" font-size="11" font-weight="bold" fill="#283593">2D−</text>
+  <text x="668" y="374" font-size="10" fill="#283593">4</text>
+
+  <!-- 上引脚 VCC -->
+  <line x1="530" y1="120" x2="530" y2="95" stroke="#2e7d32" stroke-width="2.6"/>
+  <line x1="530" y1="95" x2="596" y2="95" stroke="#2e7d32" stroke-width="2.6"/>
+  <text x="536" y="112" font-size="9" fill="#2e7d32">10</text>
+  <text x="543" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="#1b5e20">VCC</text>
+  <rect x="596" y="83" width="62" height="24" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+  <text x="627" y="100" text-anchor="middle" font-size="11" font-weight="bold" fill="#1b5e20">3V3</text>
+
+  <line x1="530" y1="95" x2="700" y2="95" stroke="#2e7d32" stroke-width="2"/>
+  <line x1="700" y1="95" x2="700" y2="103" stroke="#455a64" stroke-width="2"/>
+  <use href="#cap" x="700" y="103"/>
+  <line x1="700" y1="112" x2="700" y2="122" stroke="#455a64" stroke-width="2"/>
+  <use href="#gnd" x="700" y="122"/>
+  <text x="722" y="110" font-size="9" fill="#455a64">100nF</text>
+
+  <!-- 下引脚 -->
+  <text x="450" y="512" text-anchor="middle" font-size="10" fill="#283593">GND 5</text>
+  <text x="510" y="512" text-anchor="middle" font-size="10" fill="#283593">OE 6</text>
+  <text x="600" y="512" text-anchor="middle" font-size="10" fill="#283593">S 9</text>
+
+  <line x1="450" y1="520" x2="450" y2="565" stroke="#616161" stroke-width="2.4"/>
+  <use href="#gnd" x="450" y="565"/>
+  <polyline points="510,520 510,545 452,545" fill="none" stroke="#616161" stroke-width="2.4"/>
+  <circle cx="450" cy="545" r="4" fill="#616161"/>
+  <text x="470" y="538" font-size="9" fill="#757575">常使能</text>
+
+  <line x1="600" y1="520" x2="600" y2="585" stroke="#6a1b9a" stroke-width="2.6"/>
+  <rect x="569" y="585" width="62" height="24" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.6"/>
+  <text x="600" y="602" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a148c">SEL</text>
+
+  <!-- ===== 数据线 ===== -->
+  <line x1="660" y1="200" x2="928" y2="200" stroke="#1565c0" stroke-width="3" marker-end="url(#arB)"/>
+  <line x1="660" y1="230" x2="928" y2="230" stroke="#1565c0" stroke-width="3" marker-end="url(#arB)"/>
+  <line x1="660" y1="340" x2="928" y2="340" stroke="#1565c0" stroke-width="3" marker-end="url(#arB)"/>
+  <line x1="660" y1="370" x2="928" y2="370" stroke="#1565c0" stroke-width="3" marker-end="url(#arB)"/>
+
+  <!-- ===== Type-C ② ===== -->
+  <rect x="930" y="160" width="220" height="110" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="1040" y="190" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">Type-C ②</text>
+  <text x="1040" y="212" text-anchor="middle" font-size="10" fill="#1565c0">接 PC（设备模式）</text>
+  <text x="1040" y="232" text-anchor="middle" font-size="9" fill="#777777">CC1 / CC2 = 5.1kΩ 下拉</text>
+
+  <rect x="930" y="286" width="220" height="38" rx="6" fill="none" stroke="#9e9e9e" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="1040" y="310" text-anchor="middle" font-size="9" fill="#757575">D1  USBLC6-2SC6 → GND（就近）</text>
+
+  <!-- ===== USB-A ===== -->
+  <rect x="930" y="300" width="220" height="130" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="1040" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#e65100">USB-A</text>
+  <text x="1040" y="352" text-anchor="middle" font-size="9" fill="#ef6c00">USB 摄像头（主机模式）</text>
+  <text x="1040" y="372" text-anchor="middle" font-size="9" fill="#777777">VBUS 由 DC 5V 经 Q2 供给</text>
+
+  <rect x="930" y="442" width="220" height="38" rx="6" fill="none" stroke="#9e9e9e" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="1040" y="466" text-anchor="middle" font-size="9" fill="#757575">D2  USBLC6-2SC6 → GND（就近）</text>
+
+  <!-- ===== 摄像头供电 ===== -->
+  <rect x="480" y="650" width="120" height="70" rx="8" fill="#ffebee" stroke="#d32f2f" stroke-width="2"/>
+  <text x="540" y="682" text-anchor="middle" font-size="12" font-weight="bold" fill="#b71c1c">DC 5V</text>
+  <text x="540" y="702" text-anchor="middle" font-size="9" fill="#666666">5.5V / 3A</text>
+
+  <line x1="600" y1="685" x2="636" y2="685" stroke="#d32f2f" stroke-width="3" marker-end="url(#arR)"/>
+
+  <rect x="640" y="655" width="95" height="60" rx="6" fill="#ffffff" stroke="#d32f2f" stroke-width="1.8"/>
+  <text x="687" y="681" text-anchor="middle" font-size="10" font-weight="bold" fill="#b71c1c">F4 PTC</text>
+  <text x="687" y="699" text-anchor="middle" font-size="9" fill="#666666">1A</text>
+
+  <line x1="735" y1="685" x2="771" y2="685" stroke="#d32f2f" stroke-width="3" marker-end="url(#arR)"/>
+
+  <rect x="775" y="650" width="130" height="70" rx="8" fill="#ffffff" stroke="#d32f2f" stroke-width="2"/>
+  <text x="840" y="678" text-anchor="middle" font-size="10" font-weight="bold" fill="#b71c1c">Q2  AO3401A</text>
+  <text x="840" y="694" text-anchor="middle" font-size="9" fill="#666666">P-MOS 高边开关</text>
+  <text x="784" y="700" font-size="9" fill="#b71c1c">S</text>
+  <text x="896" y="700" text-anchor="end" font-size="9" fill="#b71c1c">D</text>
+  <text x="840" y="716" text-anchor="middle" font-size="9" fill="#b71c1c">G</text>
+
+  <polyline points="905,685 1180,685 1180,415 1154,415" fill="none" stroke="#d32f2f" stroke-width="3"/>
+  <circle cx="1180" cy="560" r="4.5" fill="#d32f2f"/>
+  <line x1="1180" y1="560" x2="1218" y2="560" stroke="#d32f2f" stroke-width="2.4"/>
+  <use href="#cap" x="1226" y="560"/>
+  <line x1="1226" y1="569" x2="1226" y2="585" stroke="#455a64" stroke-width="2"/>
+  <use href="#gnd" x="1226" y="585"/>
+  <text x="1246" y="566" font-size="9" fill="#455a64">100µF</text>
+
+  <!-- Q3 控制 -->
+  <line x1="840" y1="720" x2="840" y2="768" stroke="#6a1b9a" stroke-width="2.6"/>
+  <rect x="785" y="770" width="110" height="60" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.8"/>
+  <text x="840" y="794" text-anchor="middle" font-size="10" font-weight="bold" fill="#4a148c">Q3  AO3400</text>
+  <text x="840" y="810" text-anchor="middle" font-size="9" fill="#7b1fa2">NMOS</text>
+  <text x="848" y="784" font-size="9" fill="#4a148c">D</text>
+  <text x="792" y="806" font-size="9" fill="#4a148c">G</text>
+  <text x="848" y="826" font-size="9" fill="#4a148c">S</text>
+
+  <line x1="785" y1="800" x2="704" y2="800" stroke="#6a1b9a" stroke-width="2.6"/>
+  <rect x="642" y="788" width="62" height="24" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.6"/>
+  <text x="673" y="805" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a148c">SEL</text>
+
+  <line x1="840" y1="830" x2="840" y2="852" stroke="#616161" stroke-width="2.4"/>
+  <use href="#gnd" x="840" y="852"/>
+
+  <text x="1180" y="640" text-anchor="middle" font-size="9" fill="#b71c1c">摄像头 VBUS（5V / 500mA）</text>
+
+  <!-- ===== 控制逻辑表 ===== -->
+  <rect x="60" y="880" width="620" height="200" rx="10" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+  <text x="80" y="910" font-size="14" font-weight="bold" fill="#37474f">控制逻辑（一个 GPIO 同时控制 S 与 Q3）</text>
+  <line x1="80" y1="922" x2="660" y2="922" stroke="#eceff1" stroke-width="1.4"/>
+  <text x="90" y="948" font-size="11" font-weight="bold" fill="#37474f">SEL</text>
+  <text x="170" y="948" font-size="11" font-weight="bold" fill="#37474f">S (pin9)</text>
+  <text x="280" y="948" font-size="11" font-weight="bold" fill="#37474f">数据通路</text>
+  <text x="450" y="948" font-size="11" font-weight="bold" fill="#37474f">摄像头 5V</text>
+  <text x="560" y="948" font-size="11" font-weight="bold" fill="#37474f">用途</text>
+  <line x1="80" y1="958" x2="660" y2="958" stroke="#eceff1" stroke-width="1.4"/>
+  <text x="90" y="984" font-size="11" fill="#1565c0">0（默认）</text>
+  <text x="170" y="984" font-size="11" fill="#1565c0">0</text>
+  <text x="280" y="984" font-size="11" fill="#1565c0">Type-C ② ↔ ESP32</text>
+  <text x="450" y="984" font-size="11" fill="#c62828">关</text>
+  <text x="560" y="984" font-size="11" fill="#1565c0">烧录 / 调试</text>
+  <line x1="80" y1="996" x2="660" y2="996" stroke="#eceff1" stroke-width="1.4"/>
+  <text x="90" y="1022" font-size="11" fill="#e65100">1</text>
+  <text x="170" y="1022" font-size="11" fill="#e65100">1</text>
+  <text x="280" y="1022" font-size="11" fill="#e65100">USB-A ↔ ESP32</text>
+  <text x="450" y="1022" font-size="11" fill="#2e7d32">开</text>
+  <text x="560" y="1022" font-size="11" fill="#e65100">采集图像</text>
+  <text x="90" y="1056" font-size="10" fill="#78909c">SEL 必须加 10kΩ 下拉，保证上电默认选中 Type-C（防止误给摄像头供电）</text>
+
+  <!-- ===== 注意事项 ===== -->
+  <rect x="720" y="880" width="720" height="200" rx="10" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+  <text x="740" y="910" font-size="14" font-weight="bold" fill="#37474f">注意事项</text>
+  <line x1="740" y1="922" x2="1420" y2="922" stroke="#eceff1" stroke-width="1.4"/>
+  <text x="740" y="948" font-size="10.5" fill="#455a64">① 本片 Ron = 10Ω，比 TI 原版（3Ω）大，12Mbps 全速可用；D+/D− 走线尽量短（&lt;5cm），差分 90Ω。</text>
+  <text x="740" y="972" font-size="10.5" fill="#455a64">② 摄像头 VBUS 由 DC 5V 经 Q2 供给，**绝不能**接到 Type-C 的 VBUS 上（插 PC 会反灌）。</text>
+  <text x="740" y="996" font-size="10.5" fill="#455a64">③ 切到摄像头模式时，PC 侧会显示「设备消失」，属正常现象（D+/D− 已被 MUX 断开）。</text>
+  <text x="740" y="1020" font-size="10.5" fill="#455a64">④ OE(pin6) 接地 = 常使能；掉电隔离特性可防止两端互相串扰。</text>
+  <text x="740" y="1044" font-size="10.5" fill="#455a64">⑤ ESP32-S3 的 USB-OTG 需在固件中配置为 Host 模式，并自供电（VBUS 由板上提供）。</text>
+  <text x="740" y="1068" font-size="10.5" fill="#455a64">⑥ 若摄像头电流 &gt;500mA，把 F4 换成 1.5A，并核对 Q2 的 Rds(on) 与温升。</text>
+</svg>

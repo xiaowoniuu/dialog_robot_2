@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1117"/><stop offset="1" stop-color="#171D26"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg3)"/>
+
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="120" y="150" fill="#58A6FF" font-size="26" letter-spacing="5">ARCHITECTURE</text>
+    <text x="120" y="240" fill="#E6EDF3" font-size="76" font-weight="700">双核怎么分工</text>
+    <text x="120" y="300" fill="#8B949E" font-size="32">一个核不能又听又说又画屏 —— 所以拆成两半</text>
+    <line x1="120" y1="340" x2="1800" y2="340" stroke="#21262D" stroke-width="2"/>
+
+    <!-- core0 -->
+    <rect x="120" y="400" width="800" height="480" rx="18" fill="#161B22" stroke="#58A6FF" stroke-width="2"/>
+    <rect x="120" y="400" width="800" height="76" rx="18" fill="#1B2735"/>
+    <text x="160" y="452" fill="#58A6FF" font-size="38" font-weight="700">core 0</text>
+    <text x="340" y="452" fill="#E6EDF3" font-size="32" font-weight="600">语音前端 + 联网</text>
+
+    <g font-size="29" fill="#8B949E">
+      <text x="170" y="540">· AFE 音频前端 / AEC 回声消除</text>
+      <text x="170" y="595">· 唤醒词检测（离线）</text>
+      <text x="170" y="650">· WiFi 协议栈</text>
+      <text x="170" y="705">· TLS / HTTPS 握手</text>
+      <text x="170" y="760">· NLS 识别与 TTS 客户端</text>
+      <text x="170" y="815">· 录音上行（边录边传）</text>
+    </g>
+
+    <!-- core1 -->
+    <rect x="1000" y="400" width="800" height="480" rx="18" fill="#161B22" stroke="#3FB950" stroke-width="2"/>
+    <rect x="1000" y="400" width="800" height="76" rx="18" fill="#16281C"/>
+    <text x="1040" y="452" fill="#3FB950" font-size="38" font-weight="700">core 1</text>
+    <text x="1220" y="452" fill="#E6EDF3" font-size="32" font-weight="600">UI + 动作</text>
+
+    <g font-size="29" fill="#8B949E">
+      <text x="1050" y="540">· 表情动画渲染（50fps 目标）</text>
+      <text x="1050" y="595">· 触摸输入与页面切换</text>
+      <text x="1050" y="650">· 舵机位置轮询（200ms）</text>
+      <text x="1050" y="705">· 灯环 RMT 送帧</text>
+      <text x="1050" y="760">· 空闲监控与省电切换</text>
+      <text x="1050" y="815">· 语音播放写 I2S</text>
+    </g>
+
+    <!-- 中间连接 -->
+    <line x1="920" y1="640" x2="1000" y2="640" stroke="#3D4756" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="960" y="620" text-anchor="middle" fill="#6E7681" font-size="22">事件总线</text>
+
+    <text x="120" y="950" fill="#6E7681" font-size="27">
+      两边只通过事件总线通信，不直接互相调函数 —— 音频不吃 UI 的延迟，UI 也不拖慢唤醒
+    </text>
+    <text x="120" y="1000" fill="#4D5560" font-size="24">
+      ※ 任务与核心的绑定由 FreeRTOS 调度决定，此处为负载示意
+    </text>
+
+    <line x1="120" y1="1035" x2="1800" y2="1035" stroke="#21262D" stroke-width="2"/>
+    <text x="1800" y="1070" text-anchor="end" fill="#6E7681" font-size="24">03</text>
+  </g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <radialGradient id="glow" cx="70%" cy="-12%" r="72%">
+      <stop offset="0%" stop-color="#2EE6C8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#2EE6C8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161F26"/>
+      <stop offset="100%" stop-color="#111820"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#0B0E12"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- ================= 标题区 ================= -->
+  <text x="100" y="96" font-size="26" font-weight="700" fill="#E0673A" letter-spacing="8">CLOUD · ASR</text>
+  <text x="100" y="196" font-size="76" font-weight="700" fill="#E8F6F6">如何接入阿里云语音识别</text>
+  <text x="100" y="256" font-size="30" fill="#8FA6AC">准备三个值 → 设备发两个请求 → 只看一个 status</text>
+
+  <!-- ================= 卡片 1 ================= -->
+  <rect x="100" y="300" width="549" height="360" rx="20" fill="url(#cardFill)" stroke="#26343D" stroke-width="2"/>
+  <circle cx="170" cy="370" r="38" fill="none" stroke="#C85A3A" stroke-width="3"/>
+  <text x="170" y="382" font-size="32" font-weight="700" fill="#C85A3A" text-anchor="middle">1</text>
+  <text x="232" y="384" font-size="38" font-weight="700" fill="#E8F6F6">云端拿三个值</text>
+
+  <text x="140" y="480" font-size="28" fill="#8FA6AC">
+    <tspan x="140" dy="0" fill="#E8F6F6" font-weight="700">AppKey</tspan>
+    <tspan font-weight="400" fill="#8FA6AC">　项目标识，可进固件</tspan>
+    <tspan x="140" dy="52" fill="#E8F6F6" font-weight="700">AK / SK</tspan>
+    <tspan font-weight="400" fill="#8FA6AC">　RAM 子用户，不进固件</tspan>
+    <tspan x="140" dy="52" fill="#2EE6C8">权限只给 AliyunNLSFullAccess</tspan>
+  </text>
+
+  <!-- ================= 卡片 2 ================= -->
+  <rect x="685" y="300" width="549" height="360" rx="20" fill="url(#cardFill)" stroke="#26343D" stroke-width="2"/>
+  <circle cx="755" cy="370" r="38" fill="none" stroke="#D69A2D" stroke-width="3"/>
+  <text x="755" y="382" font-size="32" font-weight="700" fill="#D69A2D" text-anchor="middle">2</text>
+  <text x="817" y="384" font-size="38" font-weight="700" fill="#E8F6F6">设备发两个请求</text>
+
+  <text x="725" y="480" font-size="28" fill="#8FA6AC">
+    <tspan x="725" dy="0" fill="#E8F6F6" font-weight="700">① CreateToken</tspan>
+    <tspan font-weight="400" fill="#8FA6AC">　换 24 小时 Token</tspan>
+    <tspan x="725" dy="52" fill="#E8F6F6" font-weight="700">② /stream/v1/asr</tspan>
+    <tspan font-weight="400" fill="#8FA6AC">　带 Token 上传</tspan>
+    <tspan x="725" dy="52" fill="#2EE6C8">Body：裸 PCM（16k → 8k）</tspan>
+  </text>
+
+  <!-- ================= 卡片 3 ================= -->
+  <rect x="1270" y="300" width="549" height="360" rx="20" fill="url(#cardFill)" stroke="#26343D" stroke-width="2"/>
+  <circle cx="1340" cy="370" r="38" fill="none" stroke="#3E76C4" stroke-width="3"/>
+  <text x="1340" y="382" font-size="32" font-weight="700" fill="#3E76C4" text-anchor="middle">3</text>
+  <text x="1402" y="384" font-size="38" font-weight="700" fill="#E8F6F6">只看一个 status</text>
+
+  <text x="1310" y="480" font-size="28" fill="#8FA6AC">
+    <tspan x="1310" dy="0" fill="#2EE6C8" font-weight="700">20000000</tspan>
+    <tspan font-weight="400" fill="#8FA6AC">　成功，取 result</tspan>
+    <tspan x="1310" dy="52" fill="#E8F6F6" font-weight="700">其他值</tspan>
+    <tspan font-weight="400" fill="#8FA6AC">　失败，查错误码</tspan>
+    <tspan x="1310" dy="52" fill="#E0673A">HTTP 200 不代表成功</tspan>
+  </text>
+
+  <!-- ================= 底部左：三条前提 ================= -->
+  <rect x="100" y="710" width="842" height="290" rx="20" fill="#101820" stroke="#222F38" stroke-width="2"/>
+  <text x="140" y="768" font-size="30" font-weight="700" fill="#E8F6F6">三条前提</text>
+  <text x="140" y="830" font-size="28" fill="#8FA6AC">
+    <tspan x="140" dy="0"><tspan fill="#2EE6C8">●</tspan>　已连 WiFi（<tspan font-family="Consolas, monospace" font-size="26" fill="#E8F6F6">net st</tspan> 可见）</tspan>
+    <tspan x="140" dy="46"><tspan fill="#2EE6C8">●</tspan>　时间已同步（SNTP 对时）</tspan>
+    <tspan x="140" dy="46"><tspan fill="#2EE6C8">●</tspan>　采集 16kHz / 16bit / 单声道</tspan>
+  </text>
+
+  <!-- ================= 底部右：两个常见错误 ================= -->
+  <rect x="978" y="710" width="842" height="290" rx="20" fill="#101820" stroke="#222F38" stroke-width="2"/>
+  <text x="1018" y="768" font-size="30" font-weight="700" fill="#E8F6F6">两个常见错误</text>
+  <text x="1018" y="830" font-size="28" fill="#8FA6AC">
+    <tspan x="1018" dy="0"><tspan fill="#E0673A">●</tspan>　签名失败 / 401 → 设备时间不准</tspan>
+    <tspan x="1018" dy="46"><tspan fill="#E0673A">●</tspan>　<tspan font-family="Consolas, monospace" font-size="26" fill="#E8F6F6">40000001</tspan> → Token 是旧账号的</tspan>
+    <tspan x="1018" dy="46" fill="#5A6C73" font-size="24">（<tspan font-family="Consolas, monospace">nls token</tspan> 重新换一张即可）</tspan>
+  </text>
+
+</svg>

@@ -1,0 +1,5 @@
+# 上位机工具依赖（Python 3.9+）
+# 安装：python -m pip install -r tools/requirements.txt
+pillow>=9
+numpy
+pyserial>=3.5

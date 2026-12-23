@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1117"/><stop offset="1" stop-color="#171D26"/>
+    </linearGradient>
+    <marker id="ar5" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#58A6FF"/>
+    </marker>
+    <marker id="ar5b" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#D29922"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg5)"/>
+
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="120" y="150" fill="#58A6FF" font-size="26" letter-spacing="5">CONTROL LOOP</text>
+    <text x="120" y="240" fill="#E6EDF3" font-size="76" font-weight="700">舵机不是"发个角度就转"</text>
+    <text x="120" y="300" fill="#8B949E" font-size="32">它每一刻都在比对：我在哪、我该在哪、还差多少</text>
+    <line x1="120" y1="340" x2="1800" y2="340" stroke="#21262D" stroke-width="2"/>
+
+    <!-- 五个环节 -->
+    <g>
+      <rect x="120" y="430" width="300" height="150" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+      <text x="270" y="492" text-anchor="middle" fill="#E6EDF3" font-size="30" font-weight="600">目标角度</text>
+      <text x="270" y="540" text-anchor="middle" fill="#8B949E" font-size="24">I2C 下发</text>
+
+      <rect x="465" y="430" width="300" height="150" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+      <text x="615" y="492" text-anchor="middle" fill="#E6EDF3" font-size="30" font-weight="600">算误差</text>
+      <text x="615" y="540" text-anchor="middle" fill="#8B949E" font-size="24">目标 − 实际 · 死区 ±1.0°</text>
+
+      <rect x="810" y="430" width="300" height="150" rx="14" fill="#1B2735" stroke="#58A6FF" stroke-width="2"/>
+      <text x="960" y="492" text-anchor="middle" fill="#58A6FF" font-size="30" font-weight="600">PI 运算</text>
+      <text x="960" y="540" text-anchor="middle" fill="#8B949E" font-size="24">KP = 10 / KI = 0.25</text>
+
+      <rect x="1155" y="430" width="300" height="150" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+      <text x="1305" y="492" text-anchor="middle" fill="#E6EDF3" font-size="30" font-weight="600">PWM 20kHz</text>
+      <text x="1305" y="540" text-anchor="middle" fill="#8B949E" font-size="24">占空比 0 ~ 2400</text>
+
+      <rect x="1500" y="430" width="300" height="150" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+      <text x="1650" y="492" text-anchor="middle" fill="#E6EDF3" font-size="30" font-weight="600">电机 + 减速箱</text>
+      <text x="1650" y="540" text-anchor="middle" fill="#8B949E" font-size="24">FM116C 驱动</text>
+    </g>
+
+    <g stroke="#58A6FF" stroke-width="3" marker-end="url(#ar5)">
+      <line x1="422" y1="505" x2="458" y2="505"/>
+      <line x1="767" y1="505" x2="803" y2="505"/>
+      <line x1="1112" y1="505" x2="1148" y2="505"/>
+      <line x1="1457" y1="505" x2="1493" y2="505"/>
+    </g>
+
+    <!-- 反馈回路 -->
+    <path d="M 1650 582 L 1650 700 L 615 700 L 615 588" fill="none" stroke="#D29922" stroke-width="3"
+          stroke-dasharray="9 7" marker-end="url(#ar5b)"/>
+    <text x="1130" y="690" text-anchor="middle" fill="#D29922" font-size="26">电位器 ADC 读回实际角度（每 2ms 一次）</text>
+
+    <!-- 关键数字 -->
+    <g>
+      <rect x="120" y="790" width="396" height="150" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+      <text x="318" y="860" text-anchor="middle" fill="#58A6FF" font-size="44" font-weight="700">2 ms</text>
+      <text x="318" y="908" text-anchor="middle" fill="#8B949E" font-size="25">控制节拍</text>
+
+      <rect x="540" y="790" width="396" height="150" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+      <text x="738" y="860" text-anchor="middle" fill="#3FB950" font-size="44" font-weight="700">±1.0°</text>
+      <text x="738" y="908" text-anchor="middle" fill="#8B949E" font-size="25">死区：不再修正的余量</text>
+
+      <rect x="960" y="790" width="396" height="150" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+      <text x="1158" y="860" text-anchor="middle" fill="#D29922" font-size="44" font-weight="700">200 ms</text>
+      <text x="1158" y="908" text-anchor="middle" fill="#8B949E" font-size="25">主机读一次的间隔</text>
+
+      <rect x="1380" y="790" width="420" height="150" rx="14" fill="#1A2230" stroke="#BC8CFF" stroke-width="2"/>
+      <text x="1590" y="860" text-anchor="middle" fill="#BC8CFF" font-size="30" font-weight="600">开环 vs 闭环</text>
+      <text x="1590" y="908" text-anchor="middle" fill="#8B949E" font-size="24">用手掰一下就知道差别</text>
+    </g>
+
+    <text x="120" y="1010" fill="#6E7681" font-size="26">
+      KP 太小 → 动作很肉、像没动；死区太大 → 永远差一口气
+    </text>
+    <text x="1800" y="1010" text-anchor="end" fill="#6E7681" font-size="24">05</text>
+  </g>
+</svg>

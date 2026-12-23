@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1120" viewBox="0 0 1480 1120"
+     font-family="'Microsoft YaHei','Segoe UI',sans-serif">
+
+  <defs>
+    <marker id="arR" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#c62828"/>
+    </marker>
+    <g id="gnd">
+      <line x1="-13" y1="0" x2="13" y2="0" stroke="#616161" stroke-width="2.4"/>
+      <line x1="-8"  y1="6" x2="8"  y2="6" stroke="#616161" stroke-width="2.4"/>
+      <line x1="-3"  y1="12" x2="3" y2="12" stroke="#616161" stroke-width="2.4"/>
+    </g>
+    <g id="cap">
+      <line x1="-15" y1="0" x2="15" y2="0" stroke="#c62828" stroke-width="2.6"/>
+      <line x1="-15" y1="9" x2="15" y2="9" stroke="#c62828" stroke-width="2.6"/>
+    </g>
+    <g id="res">
+      <rect x="-11" y="-25" width="22" height="50" fill="#ffffff" stroke="#6a1b9a" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <rect width="1480" height="1120" fill="#f7f9fb"/>
+
+  <text x="740" y="42" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a237e">
+    MT9700 摄像头供电开关（替代 Q2 + Q3 分立电路）
+  </text>
+  <text x="740" y="68" text-anchor="middle" font-size="12" fill="#546e7a">
+    SOT-23-5 · 80mΩ P-MOS · 2.4~5.5V · 2A · 可调限流 · 反向阻断 · 软启动 · 过温保护
+  </text>
+
+  <!-- ==================== ① 主电路 ==================== -->
+  <rect x="40" y="95" width="1400" height="470" rx="12" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.5"/>
+  <text x="60" y="128" font-size="13" font-weight="bold" fill="#1a237e">
+    ① 主电路：+5V_DC → U11 → +5V_USBA（相机 VBUS）
+  </text>
+
+  <!-- 输入侧 -->
+  <line x1="150" y1="270" x2="500" y2="270" stroke="#c62828" stroke-width="3"/>
+  <text x="150" y="238" font-size="11" font-weight="bold" fill="#c62828">+5V_DC</text>
+
+  <circle cx="200" cy="270" r="3.6" fill="#c62828"/>
+  <line x1="200" y1="270" x2="200" y2="300" stroke="#c62828" stroke-width="2.2"/>
+  <use href="#cap" transform="translate(200,300)"/>
+  <line x1="200" y1="309" x2="200" y2="330" stroke="#616161" stroke-width="2.2"/>
+  <g transform="translate(200,330)"><use href="#gnd"/></g>
+  <text x="212" y="296" font-size="9" fill="#c62828">C16 10µF</text>
+
+  <circle cx="290" cy="270" r="3.6" fill="#c62828"/>
+  <line x1="290" y1="270" x2="290" y2="300" stroke="#c62828" stroke-width="2.2"/>
+  <use href="#cap" transform="translate(290,300)"/>
+  <line x1="290" y1="309" x2="290" y2="330" stroke="#616161" stroke-width="2.2"/>
+  <g transform="translate(290,330)"><use href="#gnd"/></g>
+  <text x="302" y="296" font-size="9" fill="#c62828">C17 100nF</text>
+
+  <!-- U11 -->
+  <rect x="520" y="190" width="240" height="210" rx="8" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+  <text x="640" y="222" text-anchor="middle" font-size="13" font-weight="bold" fill="#283593">U11</text>
+  <text x="640" y="242" text-anchor="middle" font-size="11" fill="#283593">MT9700</text>
+
+  <line x1="500" y1="270" x2="520" y2="270" stroke="#c62828" stroke-width="3"/>
+  <line x1="500" y1="350" x2="520" y2="350" stroke="#6a1b9a" stroke-width="2.6"/>
+  <line x1="760" y1="270" x2="1055" y2="270" stroke="#c62828" stroke-width="3" marker-end="url(#arR)"/>
+  <line x1="580" y1="400" x2="580" y2="430" stroke="#c62828" stroke-width="2.4"/>
+  <line x1="700" y1="400" x2="700" y2="440" stroke="#616161" stroke-width="2.4"/>
+
+  <text x="514" y="262" text-anchor="end" font-size="9" fill="#3949ab" font-weight="bold">5</text>
+  <text x="514" y="342" text-anchor="end" font-size="9" fill="#3949ab" font-weight="bold">4</text>
+  <text x="766" y="262" font-size="9" fill="#3949ab" font-weight="bold">1</text>
+  <text x="568" y="414" text-anchor="end" font-size="9" fill="#3949ab" font-weight="bold">3</text>
+  <text x="688" y="414" text-anchor="end" font-size="9" fill="#3949ab" font-weight="bold">2</text>
+
+  <text x="538" y="275" font-size="11" font-weight="bold" fill="#283593">VIN</text>
+  <text x="538" y="355" font-size="11" font-weight="bold" fill="#5e35b1">EN</text>
+  <text x="742" y="275" text-anchor="end" font-size="11" font-weight="bold" fill="#283593">VOUT</text>
+  <text x="566" y="392" text-anchor="end" font-size="10" fill="#5e35b1">SET</text>
+  <text x="714" y="392" text-anchor="end" font-size="10" fill="#424242">GND</text>
+
+  <!-- EN 控制 -->
+  <line x1="415" y1="350" x2="500" y2="350" stroke="#6a1b9a" stroke-width="2.6"/>
+  <text x="410" y="344" text-anchor="end" font-size="10" fill="#6a1b9a" font-weight="bold">IO2 USB EN</text>
+  <circle cx="440" cy="350" r="3.6" fill="#6a1b9a"/>
+  <line x1="440" y1="350" x2="440" y2="385" stroke="#6a1b9a" stroke-width="2.2"/>
+  <use href="#res" transform="translate(440,410)"/>
+  <line x1="440" y1="435" x2="440" y2="455" stroke="#616161" stroke-width="2.2"/>
+  <g transform="translate(440,455)"><use href="#gnd"/></g>
+  <text x="456" y="414" font-size="9" fill="#6a1b9a">R19 100k</text>
+
+  <!-- SET -->
+  <use href="#res" transform="translate(580,455)"/>
+  <line x1="580" y1="480" x2="580" y2="500" stroke="#616161" stroke-width="2.2"/>
+  <g transform="translate(580,500)"><use href="#gnd"/></g>
+  <text x="596" y="460" font-size="9" fill="#6a1b9a">R18 8.2k</text>
+
+  <g transform="translate(700,440)"><use href="#gnd"/></g>
+
+  <!-- 输出侧 -->
+  <circle cx="810" cy="270" r="3.6" fill="#c62828"/>
+  <line x1="810" y1="270" x2="810" y2="305" stroke="#c62828" stroke-width="2.2"/>
+  <use href="#cap" transform="translate(810,305)"/>
+  <line x1="810" y1="314" x2="810" y2="335" stroke="#616161" stroke-width="2.2"/>
+  <g transform="translate(810,335)"><use href="#gnd"/></g>
+  <text x="822" y="300" font-size="9" fill="#c62828">C18 10µF</text>
+
+  <circle cx="910" cy="270" r="3.6" fill="#c62828"/>
+  <line x1="910" y1="270" x2="910" y2="305" stroke="#c62828" stroke-width="2.2"/>
+  <use href="#cap" transform="translate(910,305)"/>
+  <line x1="910" y1="314" x2="910" y2="335" stroke="#616161" stroke-width="2.2"/>
+  <g transform="translate(910,335)"><use href="#gnd"/></g>
+  <text x="922" y="300" font-size="9" fill="#c62828">C19 100µF</text>
+
+  <text x="1035" y="256" text-anchor="end" font-size="11" font-weight="bold" fill="#c62828">+5V_USBA</text>
+
+  <!-- 连接器 -->
+  <rect x="1060" y="200" width="190" height="220" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+  <text x="1155" y="232" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d47a1">USB-A 母座</text>
+  <text x="1155" y="252" text-anchor="middle" font-size="9.5" fill="#546e7a">（或 Type-C 母座）</text>
+  <text x="1155" y="330" text-anchor="middle" font-size="10" fill="#1565c0">给相机 5V</text>
+  <text x="1155" y="356" text-anchor="middle" font-size="9" fill="#546e7a">D+/D- 见 USBLC6</text>
+
+  <!-- 原方案（已删除） -->
+  <rect x="60" y="410" width="320" height="125" rx="8" fill="#fff5f5" stroke="#e57373" stroke-width="1.4" stroke-dasharray="7,5"/>
+  <text x="80" y="438" font-size="11" font-weight="bold" fill="#c62828">原分立方案（已删除）</text>
+  <text x="80" y="464" font-size="9.5" fill="#8d6e63">Q2 AO3401A  +  Q3 AO3400</text>
+  <text x="80" y="486" font-size="9.5" fill="#8d6e63">R15 10k  +  R16 33R  +  R17 10k</text>
+  <text x="80" y="508" font-size="9.5" fill="#8d6e63">+ PTC 保险丝 F4</text>
+  <text x="80" y="526" font-size="9" fill="#2e7d32">→ 由 U11 + R18 两颗替代</text>
+
+  <!-- ==================== ② 对比 ==================== -->
+  <rect x="40" y="590" width="480" height="410" rx="12" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.5"/>
+  <text x="60" y="622" font-size="13" font-weight="bold" fill="#1a237e">② 与原分立方案对比</text>
+
+  <text x="60" y="660" font-size="9.5" font-weight="bold" fill="#546e7a">项目</text>
+  <text x="200" y="660" font-size="9.5" font-weight="bold" fill="#546e7a">分立双 MOS</text>
+  <text x="390" y="660" font-size="9.5" font-weight="bold" fill="#1a237e">MT9700</text>
+  <line x1="60" y1="670" x2="500" y2="670" stroke="#eceff1" stroke-width="1.3"/>
+
+  <text x="60" y="696" font-size="9.5" fill="#37474f">元件数</text>
+  <text x="200" y="696" font-size="9.5" fill="#8d6e63">5 颗</text>
+  <text x="390" y="696" font-size="9.5" fill="#2e7d32">2 颗</text>
+
+  <text x="60" y="724" font-size="9.5" fill="#37474f">反向阻断</text>
+  <text x="200" y="724" font-size="9.5" fill="#c62828">无（体二极管反灌）</text>
+  <text x="390" y="724" font-size="9.5" fill="#2e7d32">内置</text>
+
+  <text x="60" y="752" font-size="9.5" fill="#37474f">限流</text>
+  <text x="200" y="752" font-size="9.5" fill="#8d6e63">PTC（秒级）</text>
+  <text x="390" y="752" font-size="9.5" fill="#2e7d32">可调，2µs</text>
+
+  <text x="60" y="780" font-size="9.5" fill="#37474f">软启动</text>
+  <text x="200" y="780" font-size="9.5" fill="#8d6e63">无</text>
+  <text x="390" y="780" font-size="9.5" fill="#2e7d32">有</text>
+
+  <text x="60" y="808" font-size="9.5" fill="#37474f">过温 / UVLO</text>
+  <text x="200" y="808" font-size="9.5" fill="#8d6e63">无</text>
+  <text x="390" y="808" font-size="9.5" fill="#2e7d32">有</text>
+
+  <text x="60" y="836" font-size="9.5" fill="#37474f">GPIO 驱动</text>
+  <text x="200" y="836" font-size="9.5" fill="#8d6e63">需 NMOS 反相</text>
+  <text x="390" y="836" font-size="9.5" fill="#2e7d32">直驱 EN</text>
+
+  <text x="60" y="864" font-size="9.5" fill="#37474f">成本</text>
+  <text x="200" y="864" font-size="9.5" fill="#8d6e63">约 0.3 元</text>
+  <text x="390" y="864" font-size="9.5" fill="#2e7d32">约 0.4 元</text>
+
+  <line x1="60" y1="884" x2="500" y2="884" stroke="#eceff1" stroke-width="1.3"/>
+  <text x="60" y="912" font-size="9.5" fill="#2e7d32">换掉后省 5 个元件，多出限流 + 软启动 + 反向阻断</text>
+  <text x="60" y="936" font-size="9.5" fill="#455a64">静态电流 15µA（开）/ 1µA（关），可忽略</text>
+
+  <!-- ==================== ③ RSET ==================== -->
+  <rect x="540" y="590" width="260" height="410" rx="12" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.5"/>
+  <text x="560" y="622" font-size="13" font-weight="bold" fill="#1a237e">③ RSET 限流设定</text>
+
+  <text x="560" y="656" font-size="9.5" font-weight="bold" fill="#546e7a">RSET</text>
+  <text x="680" y="656" font-size="9.5" font-weight="bold" fill="#546e7a">限流点</text>
+  <line x1="560" y1="666" x2="780" y2="666" stroke="#eceff1" stroke-width="1.3"/>
+
+  <rect x="556" y="726" width="228" height="26" rx="4" fill="#e8f5e9"/>
+
+  <text x="560" y="690" font-size="9.5" fill="#37474f">12k</text>
+  <text x="680" y="690" font-size="9.5" fill="#37474f">0.6A</text>
+  <text x="560" y="717" font-size="9.5" fill="#37474f">10k</text>
+  <text x="680" y="717" font-size="9.5" fill="#37474f">0.7A</text>
+  <text x="560" y="747" font-size="10" font-weight="bold" fill="#1b5e20">8.2k</text>
+  <text x="680" y="747" font-size="10" font-weight="bold" fill="#1b5e20">0.9A  ← 推荐</text>
+  <text x="560" y="774" font-size="9.5" fill="#37474f">6k</text>
+  <text x="680" y="774" font-size="9.5" fill="#37474f">1.2A</text>
+  <text x="560" y="801" font-size="9.5" fill="#37474f">3k</text>
+  <text x="680" y="801" font-size="9.5" fill="#37474f">2.0A</text>
+
+  <line x1="560" y1="820" x2="780" y2="820" stroke="#eceff1" stroke-width="1.3"/>
+  <text x="560" y="846" font-size="9" fill="#455a64">· 相机峰值取 0.9A，别卡 500mA</text>
+  <text x="560" y="868" font-size="9" fill="#c62828">· SET 脚不能悬空</text>
+  <text x="560" y="890" font-size="9" fill="#c62828">· VIN 上限 5.5V，没有余量</text>
+  <text x="560" y="912" font-size="9" fill="#455a64">· 限流是恒流型，超限会掉压</text>
+  <text x="560" y="934" font-size="9" fill="#455a64">· EN 高有效，需 100k 下拉</text>
+
+  <!-- ==================== ④ BOM ==================== -->
+  <rect x="820" y="590" width="620" height="410" rx="12" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.5"/>
+  <text x="840" y="622" font-size="13" font-weight="bold" fill="#1a237e">④ 外设选型（BOM）</text>
+
+  <text x="840" y="656" font-size="9.5" font-weight="bold" fill="#546e7a">位号</text>
+  <text x="900" y="656" font-size="9.5" font-weight="bold" fill="#546e7a">型号 / 参数</text>
+  <text x="1120" y="656" font-size="9.5" font-weight="bold" fill="#546e7a">封装</text>
+  <text x="1215" y="656" font-size="9.5" font-weight="bold" fill="#546e7a">用途</text>
+  <line x1="840" y1="666" x2="1420" y2="666" stroke="#eceff1" stroke-width="1.3"/>
+
+  <text x="840" y="690" font-size="9.5" font-weight="bold" fill="#1a237e">U11</text>
+  <text x="900" y="690" font-size="9.5" fill="#37474f">MT9700</text>
+  <text x="1120" y="690" font-size="9.5" fill="#37474f">SOT-23-5</text>
+  <text x="1215" y="690" font-size="9" fill="#455a64">限流型高边开关 80mΩ/2A</text>
+
+  <text x="840" y="716" font-size="9.5" fill="#1a237e">R18</text>
+  <text x="900" y="716" font-size="9.5" fill="#37474f">8.2kΩ ±1%</text>
+  <text x="1120" y="716" font-size="9.5" fill="#37474f">0402</text>
+  <text x="1215" y="716" font-size="9" fill="#455a64">设定限流 0.9A</text>
+
+  <text x="840" y="742" font-size="9.5" fill="#1a237e">R19</text>
+  <text x="900" y="742" font-size="9.5" fill="#37474f">100kΩ ±1%</text>
+  <text x="1120" y="742" font-size="9.5" fill="#37474f">0402</text>
+  <text x="1215" y="742" font-size="9" fill="#455a64">EN 下拉，默认关断</text>
+
+  <text x="840" y="768" font-size="9.5" fill="#1a237e">C16</text>
+  <text x="900" y="768" font-size="9.5" fill="#37474f">10µF/16V X5R</text>
+  <text x="1120" y="768" font-size="9.5" fill="#37474f">0805</text>
+  <text x="1215" y="768" font-size="9" fill="#455a64">输入储能</text>
+
+  <text x="840" y="794" font-size="9.5" fill="#1a237e">C17</text>
+  <text x="900" y="794" font-size="9.5" fill="#37474f">100nF/50V X7R</text>
+  <text x="1120" y="794" font-size="9.5" fill="#37474f">0402</text>
+  <text x="1215" y="794" font-size="9" fill="#455a64">输入高频去耦</text>
+
+  <text x="840" y="820" font-size="9.5" fill="#1a237e">C18</text>
+  <text x="900" y="820" font-size="9.5" fill="#37474f">10µF/16V X5R</text>
+  <text x="1120" y="820" font-size="9.5" fill="#37474f">0805</text>
+  <text x="1215" y="820" font-size="9" fill="#455a64">输出储能</text>
+
+  <text x="840" y="846" font-size="9.5" fill="#1a237e">C19</text>
+  <text x="900" y="846" font-size="9.5" fill="#37474f">100µF/10V</text>
+  <text x="1120" y="846" font-size="9.5" fill="#37474f">1210</text>
+  <text x="1215" y="846" font-size="9" fill="#455a64">热插拔缓冲（可选）</text>
+
+  <text x="840" y="872" font-size="9.5" fill="#1a237e">D6</text>
+  <text x="900" y="872" font-size="9.5" fill="#37474f">SMAJ5.0A</text>
+  <text x="1120" y="872" font-size="9.5" fill="#37474f">SMA</text>
+  <text x="1215" y="872" font-size="9" fill="#455a64">VIN 过压钳位（可选）</text>
+
+  <text x="840" y="898" font-size="9.5" fill="#1a237e">D5</text>
+  <text x="900" y="898" font-size="9.5" fill="#37474f">USBLC6-2SC6</text>
+  <text x="1120" y="898" font-size="9.5" fill="#37474f">SOT-23-6L</text>
+  <text x="1215" y="898" font-size="9" fill="#455a64">D+/D-/VBUS ESD</text>
+
+  <line x1="840" y1="916" x2="1420" y2="916" stroke="#eceff1" stroke-width="1.3"/>
+  <text x="840" y="942" font-size="9" fill="#455a64">可替代：MT9700-N（同厂同封装，可直接换）</text>
+  <text x="840" y="964" font-size="9" fill="#c62828">SY6280 / AP22652 / TPS2051C 引脚定义不同，替换必须改板</text>
+  <text x="840" y="986" font-size="9" fill="#455a64">限流点按相机实测峰值 +30% 余量选取</text>
+
+  <text x="740" y="1052" text-anchor="middle" font-size="9.5" fill="#90a4ae">
+    dialog_robot_2 · 摄像头供电高边开关 · 替代原 AO3401A + AO3400 分立方案
+  </text>
+</svg>

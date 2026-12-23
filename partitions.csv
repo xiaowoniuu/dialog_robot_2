@@ -1,0 +1,55 @@
+# 桌面对话机器人 · 分区表（16MB flash）
+#
+# 为什么要换成自定义分区表：
+#   esp-sr 的模型（WakeNet 唤醒词 / MultiNet 命令词 / NSNet / VADNet…）
+#   必须落在独立的 model 分区里 —— AFE 初始化时按【分区名 "model"】去查找
+#   （见 esp-sr/src/model_path.c：esp_partition_find_first(TYPE_DATA, SUBTYPE_ANY, "model")，
+#    所以子类型不限，这里按惯例写 spiffs）。
+#   ESP-IDF 自带的 partitions_singleapp_large.csv（原来用的 SINGLE_APP_LARGE）
+#   没有这个分区，不改的话 AFE 会直接初始化失败。
+#   另外 esp-sr 的 CMakeLists 只在 CONFIG_PARTITION_TABLE_CUSTOM=y 时才会
+#   自动生成并烧写模型镜像（build/srmodels/srmodels.bin）。
+#
+# 尺寸依据：
+#   factory 4M —— 引入 esp-sr 前 app 是 378KB；加上 esp-sr + esp-dl 后约 1~2MB。
+#                 留 4M 是为了后面还能塞下 WiFi/TLS/云端对话那一整套。
+#   model   4M —— WakeNet9 + MultiNet + NSNet/VADNet 合计通常 <2MB，
+#                 余量留给【自定义唤醒词 "Hi EVE"】以及将来的语音合成模型。
+#   storage 1M —— 预留给录音/日志落盘。
+#
+# ⚠️ 改动分区表会让 NVS（含触摸校准）失效 → 烧录后需要重新校准一次触摸：
+#    开机后 4 秒内稳定长按屏幕 3 秒，跟着四个角的提示点完即可。
+#
+# ★2026-11-01：factory 从 4MB 扩到 6MB。
+#   原因：帧动画表情越加越多（angry/confused/idea/love/sleep/sleepy/sparkle/bliss），
+#   app 涨到 4.67MB，触发 `app partition is too small ... overflow 0xabef0` 直接编译失败。
+#   本板 flash 是 16MB，原表只用了 9MB，后面空着 5MB 没分配 —— 扩这一刀最省事。
+#
+#   ⚠️ model / storage 的偏移跟着后移了，但 nvs 仍在 0x9000 原地：
+#      所以触摸校准数据不会丢；model（语音模型）由 `idf.py flash` 自动重烧。
+#
+#   布局：nvs 0x9000 · phy 0xF000 · factory 0x10000+6M=0x610000
+#         model 0x610000+4M=0xA10000 · storage 0xA10000+1M=0xB10000
+#         剩余 0x1000000-0xB10000 = 0x4F0000（5MB 空闲，留给以后的动画分区）
+#
+# ★2026-11-01：帧动画数据从 app 分区里拆出来，单独放 anim 分区。
+#   拆之前：8 个表情的像素（约 1.7MB）以 static const 编进 .rodata，
+#   app 涨到 4.67MB 直接撑爆 factory，只能靠扩分区续命；
+#   而且改一个表情就要重编整个固件（face.c 一个编译单元要吃 18MB 头文件文本）。
+#   拆之后：app 只留代码和描述表，像素在 anim 分区里由 esp_partition_mmap 直接映射，
+#   改表情只需重烧 anim 分区（约 1.6MB），app 不用动。
+#
+#   布局：nvs 0x9000 · phy 0xF000 · factory 0x10000+6M=0x610000
+#         model 0x610000+4M=0xA10000 · storage 0xA10000+1M=0xB10000
+#         anim 0xB10000+0x4E0000=0xFF0000 · 剩 0xFF0000~0x1000000 留白
+#
+#   ⚠️ nvs 仍在 0x9000 原地 → 触摸校准数据不会丢；
+#      model 偏移变了，由 `idf.py flash` 自动重烧，不用手动处理。
+#
+# Name,     Type, SubType, Offset,   Size,     Flags
+nvs,        data, nvs,     0x9000,   0x6000,
+phy_init,   data, phy,     0xF000,   0x1000,
+factory,    app,  factory, 0x10000,  0x600000,
+model,      data, spiffs,  0x610000, 0x400000,
+storage,    data, spiffs,  0xA10000, 0x100000,
+anim,       data, spiffs,  0xB10000, 0x4E0000,

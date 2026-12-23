@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1160" width="1200" height="1160"
+     font-family="'Microsoft YaHei','Segoe UI',Arial,sans-serif">
+  <title>TPS631000 3.3V 升降压原理图</title>
+  <defs>
+    <linearGradient id="chip2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#26A69A"/>
+      <stop offset="100%" stop-color="#00695C"/>
+    </linearGradient>
+    <style>
+      .bg{fill:#F7F9FC;stroke:#CFD8DC;stroke-width:3}
+      .wp{fill:none;stroke:#E53935;stroke-width:2.8;stroke-linecap:round}
+      .ws{fill:none;stroke:#1E88E5;stroke-width:2.8;stroke-linecap:round}
+      .wg{fill:none;stroke:#2E7D32;stroke-width:2.8;stroke-linecap:round}
+      .wo{fill:none;stroke:#FB8C00;stroke-width:2.8;stroke-linecap:round}
+      .wm{fill:none;stroke:#6A1B9A;stroke-width:2.8;stroke-linecap:round}
+      .comp{fill:none;stroke:#37474F;stroke-width:3;stroke-linecap:round}
+      .ref{fill:#ECEFF1;stroke:#37474F;stroke-width:2.6}
+      .rt{font-size:13px;font-weight:700;fill:#37474F}
+      .rv{font-size:12px;fill:#546E7A}
+      .pn{font-size:11px;font-weight:700;fill:#00695C}
+      .pl{font-size:13px;font-weight:700;fill:#FFFFFF}
+      .fl{font-size:13px;font-weight:700}
+      .lg{font-size:12px;fill:#37474F}
+      .note{font-size:12px;fill:#00695C}
+      .h1{font-size:26px;font-weight:700;fill:#00695C}
+      .h2{font-size:13px;fill:#546E7A}
+      .ct{font-weight:700;fill:#FFFFFF}
+    </style>
+  </defs>
+
+  <rect class="bg" x="1.5" y="1.5" width="1197" height="1157" rx="10"/>
+
+  <text class="h1" x="40" y="58">TPS631000  单节锂电 3.3 V 升降压电源</text>
+  <text class="h2" x="40" y="88">VIN 1.6–5.5 V ｜ VOUT 3.3 V ｜ 2 A @VIN≥3 V ｜ fsw 2 MHz ｜ V_FB = 0.5 V ｜ Iq = 8 µA</text>
+
+  <g>
+    <line class="wp" x1="880" y1="52" x2="920" y2="52"/><text class="lg" x="928" y="57">功率网（VBAT / 3V3）</text>
+    <line class="ws" x1="880" y1="80" x2="920" y2="80"/><text class="lg" x="928" y="85">反馈（FB）</text>
+    <line class="wm" x1="880" y1="108" x2="920" y2="108"/><text class="lg" x="928" y="113">MODE / EN</text>
+    <line class="wo" x1="880" y1="136" x2="920" y2="136"/><text class="lg" x="928" y="141">电感节点 LX1 / LX2</text>
+  </g>
+
+  <!-- 设计约束 -->
+  <g>
+    <rect x="560" y="170" width="590" height="166" rx="10" fill="#FFFFFF" stroke="#80CBC4" stroke-width="2"/>
+    <text class="rt" x="580" y="198" font-size="14" fill="#00695C">设计约束</text>
+    <text class="rv" x="580" y="224">· L2 必须跨接 LX1–LX2，不是 SW–VIN（升降压拓扑）</text>
+    <text class="rv" x="580" y="248">· CIN 紧贴 pin4/pin7，COUT 紧贴 pin1/pin7</text>
+    <text class="rv" x="580" y="272">· FB 走线远离 LX1/LX2；手册要求 R2 ≤ 100 kΩ</text>
+    <text class="rv" x="580" y="296">· SOT-583 间距 0.5 mm，建议钢网 + 回流焊</text>
+    <text class="rv" x="580" y="320">· 电池 &lt; 3.3 V 时自动进入 3 周期升降压，输出无缝</text>
+  </g>
+
+  <!-- ============ 输入电容 ============ -->
+  <g>
+    <rect x="60" y="180" width="120" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="120" y="203" text-anchor="middle" fill="#C62828">VBAT_SW</text>
+  </g>
+  <line class="wp" x1="180" y1="197" x2="250" y2="197"/>
+  <circle cx="250" cy="197" r="4" fill="#E53935"/>
+  <line class="wp" x1="250" y1="197" x2="250" y2="250"/>
+  <line class="comp" x1="228" y1="250" x2="272" y2="250"/>
+  <line class="comp" x1="228" y1="264" x2="272" y2="264"/>
+  <line class="wg" x1="250" y1="264" x2="250" y2="312"/>
+  <g stroke="#2E7D32" stroke-width="3" stroke-linecap="round">
+    <line x1="232" y1="312" x2="268" y2="312"/>
+    <line x1="239" y1="321" x2="261" y2="321"/>
+    <line x1="246" y1="330" x2="254" y2="330"/>
+  </g>
+  <text class="rt" x="284" y="252">CIN</text>
+  <text class="rv" x="284" y="270">22 µF / 10 V X5R 0805</text>
+  <text class="rv" x="284" y="288">必须紧贴 VIN(4) 与 GND(7)</text>
+
+  <!-- ============ 芯片 ============ -->
+  <rect x="400" y="380" width="380" height="390" rx="12" fill="url(#chip2)" stroke="#00695C" stroke-width="2.5"/>
+  <text class="ct" x="590" y="500" text-anchor="middle" font-size="21" letter-spacing="1">TPS631000</text>
+  <text x="590" y="526" text-anchor="middle" font-size="12.5" fill="#E0F2F1">Buck-Boost Converter</text>
+  <text x="590" y="548" text-anchor="middle" font-size="11.5" fill="#B2DFDB">SOT-583 (DRL) · 8 pin · 2.1×1.6 mm</text>
+  <line x1="434" y1="568" x2="746" y2="568" stroke="#80CBC4" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="590" y="594" text-anchor="middle" font-size="13" fill="#FFFFFF">V_FB = 0.5 V (typ)</text>
+  <text x="590" y="616" text-anchor="middle" font-size="13" fill="#FFFFFF">I_SW = 3 A peak ｜ 2 MHz</text>
+  <text x="590" y="638" text-anchor="middle" font-size="13" fill="#FFFFFF">Iq = 8 µA ｜ 真关断</text>
+
+  <!-- 左侧引脚 -->
+  <line class="wp" x1="320" y1="440" x2="400" y2="440"/>
+  <text class="pn" x="390" y="432" text-anchor="end">4</text>
+  <text class="pl" x="414" y="445">VIN</text>
+
+  <line class="wm" x1="320" y1="540" x2="400" y2="540"/>
+  <text class="pn" x="390" y="532" text-anchor="end">5</text>
+  <text class="pl" x="414" y="545">EN</text>
+
+  <line class="wm" x1="320" y1="640" x2="400" y2="640"/>
+  <text class="pn" x="390" y="632" text-anchor="end">6</text>
+  <text class="pl" x="414" y="645">MODE</text>
+
+  <line class="wg" x1="320" y1="730" x2="400" y2="730"/>
+  <text class="pn" x="390" y="722" text-anchor="end">7</text>
+  <text class="pl" x="414" y="735">GND</text>
+
+  <!-- 右侧引脚 -->
+  <line class="wo" x1="780" y1="440" x2="860" y2="440"/>
+  <text class="pn" x="790" y="432">3</text>
+  <text class="pl" x="766" y="445" text-anchor="end">LX1</text>
+
+  <line class="wo" x1="780" y1="530" x2="860" y2="530"/>
+  <text class="pn" x="790" y="522">2</text>
+  <text class="pl" x="766" y="535" text-anchor="end">LX2</text>
+
+  <line class="wp" x1="780" y1="620" x2="860" y2="620"/>
+  <text class="pn" x="790" y="612">1</text>
+  <text class="pl" x="766" y="625" text-anchor="end">VOUT</text>
+
+  <line class="ws" x1="780" y1="730" x2="860" y2="730"/>
+  <text class="pn" x="790" y="722">8</text>
+  <text class="pl" x="766" y="735" text-anchor="end">FB</text>
+
+  <!-- 电感 L2：接在 LX1 - LX2 之间 -->
+  <line class="wo" x1="860" y1="440" x2="920" y2="440"/>
+  <line class="wo" x1="920" y1="440" x2="920" y2="450"/>
+  <path class="comp" d="M920,450 A11.7,11.7 0 0 1 920,473.3 A11.7,11.7 0 0 1 920,496.7 A11.7,11.7 0 0 1 920,520"/>
+  <line class="wo" x1="920" y1="520" x2="920" y2="530"/>
+  <line class="wo" x1="920" y1="530" x2="860" y2="530"/>
+  <text class="rt" x="952" y="466">L2  1.0 µH</text>
+  <text class="rv" x="952" y="484">Isat ≥ 3.5 A</text>
+  <text class="rv" x="952" y="502">屏蔽式 4×4</text>
+
+  <!-- 引脚网络标签 -->
+  <g>
+    <rect x="170" y="423" width="150" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="245" y="446" text-anchor="middle" fill="#C62828">VBAT_SW</text>
+  </g>
+  <g>
+    <rect x="170" y="523" width="150" height="34" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="2"/>
+    <text class="fl" x="245" y="546" text-anchor="middle" fill="#4A148C">EN_3V3</text>
+  </g>
+  <g>
+    <rect x="160" y="623" width="160" height="34" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="2"/>
+    <text class="fl" x="240" y="646" text-anchor="middle" fill="#4A148C">MODE_3V3</text>
+  </g>
+  <g>
+    <rect x="170" y="713" width="150" height="34" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+    <text class="fl" x="245" y="736" text-anchor="middle" fill="#1B5E20">GND</text>
+  </g>
+  <g>
+    <rect x="860" y="603" width="150" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="935" y="626" text-anchor="middle" fill="#C62828">3V3</text>
+  </g>
+  <g>
+    <rect x="860" y="713" width="150" height="34" rx="8" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text class="fl" x="935" y="736" text-anchor="middle" fill="#1565C0">FB_3V3</text>
+  </g>
+
+  <!-- ============ 左下：FB 分压 ============ -->
+  <text class="rt" x="60" y="805" font-size="14">① FB 分压（设定 3.3 V）</text>
+  <g>
+    <rect x="140" y="818" width="110" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="195" y="841" text-anchor="middle" fill="#C62828">3V3</text>
+  </g>
+  <line class="wp" x1="195" y1="852" x2="195" y2="880"/>
+  <rect class="ref" x="181" y="880" width="28" height="56" rx="3"/>
+  <text class="rt" x="222" y="901">R1</text>
+  <text class="rv" x="222" y="919">560 kΩ ±1%</text>
+  <line class="ws" x1="195" y1="936" x2="195" y2="965"/>
+  <circle cx="195" cy="965" r="4.5" fill="#1E88E5"/>
+  <line class="ws" x1="195" y1="965" x2="265" y2="965"/>
+  <g>
+    <rect x="265" y="948" width="120" height="34" rx="8" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text class="fl" x="325" y="971" text-anchor="middle" fill="#1565C0">FB_3V3</text>
+  </g>
+  <line class="ws" x1="195" y1="965" x2="195" y2="990"/>
+  <rect class="ref" x="181" y="990" width="28" height="56" rx="3"/>
+  <text class="rt" x="222" y="1011">R2</text>
+  <text class="rv" x="222" y="1029">100 kΩ ±1%</text>
+  <line class="wg" x1="195" y1="1046" x2="195" y2="1062"/>
+  <g stroke="#2E7D32" stroke-width="3" stroke-linecap="round">
+    <line x1="177" y1="1062" x2="213" y2="1062"/>
+    <line x1="184" y1="1071" x2="206" y2="1071"/>
+    <line x1="191" y1="1080" x2="199" y2="1080"/>
+  </g>
+  <text class="note" x="60" y="1105">3.3 V = 0.5 V × (1 + 560k/100k)</text>
+  <text class="note" x="60" y="1125">R2 ≤ 100 kΩ（手册要求）</text>
+
+  <!-- ============ 中下：MODE 跳线 ============ -->
+  <text class="rt" x="420" y="805" font-size="14">② MODE 跳线（不可悬空）</text>
+  <g>
+    <rect x="420" y="818" width="150" height="34" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="2"/>
+    <text class="fl" x="495" y="841" text-anchor="middle" fill="#4A148C">MODE_3V3</text>
+  </g>
+  <line class="wm" x1="570" y1="835" x2="610" y2="835"/>
+  <circle cx="610" cy="835" r="4.5" fill="#6A1B9A"/>
+  <line class="wm" x1="610" y1="835" x2="665" y2="808"/>
+  <circle cx="665" cy="862" r="4.5" fill="#6A1B9A"/>
+  <line class="wm" x1="665" y1="808" x2="720" y2="808"/>
+  <line class="wm" x1="665" y1="862" x2="720" y2="862"/>
+  <g>
+    <rect x="720" y="791" width="220" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="830" y="814" text-anchor="middle" fill="#C62828">VIN = 强制 PWM ★</text>
+  </g>
+  <g>
+    <rect x="720" y="845" width="220" height="34" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+    <text class="fl" x="830" y="868" text-anchor="middle" fill="#1B5E20">GND = 省电模式 PFM</text>
+  </g>
+  <text class="rv" x="420" y="905">JP2：3-pin 跳线或 0 Ω 电阻二选一</text>
+  <text class="note" x="420" y="1105">推荐接 VIN：2 MHz 恒定、纹波 &lt; 20 mV</text>
+  <text class="note" x="420" y="1125">EN / MODE 均不可悬空</text>
+
+  <!-- ============ 右下：输出电容 ============ -->
+  <text class="rt" x="1035" y="805" font-size="14" text-anchor="middle">③ 输出电容</text>
+  <g>
+    <rect x="980" y="818" width="110" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="1035" y="841" text-anchor="middle" fill="#C62828">3V3</text>
+  </g>
+  <line class="wp" x1="1035" y1="852" x2="1035" y2="880"/>
+  <line class="wp" x1="1000" y1="880" x2="1090" y2="880"/>
+  <circle cx="1000" cy="880" r="4.5" fill="#E53935"/>
+  <circle cx="1090" cy="880" r="4.5" fill="#E53935"/>
+  <line class="wp" x1="1000" y1="880" x2="1000" y2="900"/>
+  <line class="wp" x1="1090" y1="880" x2="1090" y2="900"/>
+  <line class="comp" x1="978" y1="900" x2="1022" y2="900"/>
+  <line class="comp" x1="978" y1="914" x2="1022" y2="914"/>
+  <line class="comp" x1="1068" y1="900" x2="1112" y2="900"/>
+  <line class="comp" x1="1068" y1="914" x2="1112" y2="914"/>
+  <line class="wg" x1="1000" y1="914" x2="1000" y2="940"/>
+  <line class="wg" x1="1090" y1="914" x2="1090" y2="940"/>
+  <line class="wg" x1="1000" y1="940" x2="1090" y2="940"/>
+  <g stroke="#2E7D32" stroke-width="3" stroke-linecap="round">
+    <line x1="1027" y1="940" x2="1063" y2="940"/>
+    <line x1="1034" y1="949" x2="1056" y2="949"/>
+    <line x1="1041" y1="958" x2="1049" y2="958"/>
+  </g>
+  <text class="rv" x="1000" y="982" text-anchor="middle">22 µF</text>
+  <text class="rv" x="1090" y="982" text-anchor="middle">100 nF</text>
+  <text class="note" x="960" y="1105">近模组再并 10 µF</text>
+</svg>

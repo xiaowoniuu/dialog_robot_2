@@ -1,0 +1,70 @@
+# ============================================================
+#  dialog_robot_2 / .gitignore
+#  原则：编译产物、本机配置、密钥、大体积生成物一律不进仓库
+# ============================================================
+
+# ---------- ESP-IDF 构建产物 ----------
+build/
+sdkconfig
+sdkconfig.old
+/managed_components/
+*.bin
+*.elf
+*.o
+*.a
+*.d
+*.crf
+
+# ---------- 密钥 / 本机私有配置（务必保留） ----------
+main/secrets.h
+.env
+.env.*
+*.key
+*.p12
+*.pfx
+*.pem
+*.crt
+# 例外：阿里云 NLS 网关的公开根证书（DigiCert Global Root G2 / GlobalSign Root R46），
+# 不是私钥，可以入库
+!main/aliyun_ca.pem
+
+# ---------- IDE / 本机工作区 ----------
+.vscode/
+.idea/
+*.uvguix
+*.uvguix.*
+*.uvoptx.bak
+
+# ---------- Keil MDK 编译产物（PY32 舵机板工程） ----------
+Bus servo controller board/MDK-ARM/Objects/
+Bus servo controller board/MDK-ARM/Listings/
+Bus servo controller board/MDK-ARM/DebugConfig/
+Bus servo controller board/MDK-ARM/*/
+*.hex
+*.axf
+*.map
+*.lst
+*.lnp
+*.dep
+*.build_log.htm
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+
+# ---------- 临时 / 备份 ----------
+*.bak
+*.tmp
+*.log
+*.ps1
+
+# ---------- 文档 / 视频生成产物（体积大，不入库） ----------
+docs/video/out/
+
+# ---------- 上位机运行期本机数据 ----------
+tools/servo_tuner_prefs.json
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini

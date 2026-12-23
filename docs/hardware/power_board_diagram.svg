@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200"
+     font-family="'Microsoft YaHei','Segoe UI',sans-serif">
+
+  <defs>
+    <marker id="arRed" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#d32f2f"/>
+    </marker>
+    <marker id="arOrange" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#ef6c00"/>
+    </marker>
+    <marker id="arGreen" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arBlue" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#1565c0"/>
+    </marker>
+    <marker id="arPurple" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#6a1b9a"/>
+    </marker>
+
+    <g id="gnd">
+      <line x1="-12" y1="0" x2="12" y2="0" stroke="#616161" stroke-width="2.4"/>
+      <line x1="-7" y1="6" x2="7" y2="6" stroke="#616161" stroke-width="2.4"/>
+      <line x1="-2" y1="12" x2="2" y2="12" stroke="#616161" stroke-width="2.4"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1200" fill="#f7f9fb"/>
+
+  <!-- ===== 标题 ===== -->
+  <text x="800" y="46" text-anchor="middle" font-size="27" font-weight="bold" fill="#1a237e">
+    电源主板 · 系统框图
+  </text>
+  <text x="800" y="76" text-anchor="middle" font-size="14" fill="#546e7a">
+    2 × Type-C（仅调试 / USB 通信时供电，不带舵机）　+　1 × DC（主供电，含舵机）
+  </text>
+
+  <!-- ================= 面板 1 ================= -->
+  <rect x="30" y="100" width="1540" height="546" rx="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+  <text x="58" y="132" font-size="18" font-weight="bold" fill="#c62828">① 电源链路</text>
+
+  <text x="930" y="165" font-size="12.5" fill="#607d8b">· 舵机 5V = DC − 0.02V（不经过任何二极管）</text>
+  <text x="930" y="191" font-size="12.5" fill="#607d8b">· 逻辑 5V = DC − 0.37V（DC 优先，USB 反偏隔离）</text>
+  <text x="930" y="217" font-size="12.5" fill="#607d8b">· 只插 USB 时：舵机 5V = 0V（设计意图）</text>
+
+  <!-- DC 输入 -->
+  <rect x="60" y="180" width="140" height="90" rx="8" fill="#ffebee" stroke="#d32f2f" stroke-width="2"/>
+  <text x="130" y="212" text-anchor="middle" font-size="15" font-weight="bold" fill="#b71c1c">DC 输入</text>
+  <text x="130" y="236" text-anchor="middle" font-size="12" fill="#555555">5.5V / 3A</text>
+  <text x="130" y="256" text-anchor="middle" font-size="10" fill="#888888">5.5×2.1 座</text>
+
+  <line x1="200" y1="225" x2="236" y2="225" stroke="#d32f2f" stroke-width="3" marker-end="url(#arRed)"/>
+
+  <rect x="240" y="195" width="110" height="60" rx="6" fill="#ffffff" stroke="#d32f2f" stroke-width="1.8"/>
+  <text x="295" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="#b71c1c">F2 PTC</text>
+  <text x="295" y="240" text-anchor="middle" font-size="11" fill="#666666">3A</text>
+
+  <line x1="350" y1="225" x2="386" y2="225" stroke="#d32f2f" stroke-width="3" marker-end="url(#arRed)"/>
+
+  <rect x="390" y="195" width="120" height="60" rx="6" fill="#ffffff" stroke="#d32f2f" stroke-width="1.8"/>
+  <text x="450" y="218" text-anchor="middle" font-size="12" font-weight="bold" fill="#b71c1c">Q1 防反接</text>
+  <text x="450" y="238" text-anchor="middle" font-size="10" fill="#666666">AO3401A</text>
+
+  <line x1="510" y1="225" x2="554" y2="225" stroke="#d32f2f" stroke-width="3"/>
+  <circle cx="560" cy="225" r="5.5" fill="#d32f2f"/>
+
+  <!-- 舵机 -->
+  <polyline points="560,225 560,150 654,150" fill="none" stroke="#d32f2f" stroke-width="3" marker-end="url(#arRed)"/>
+  <rect x="660" y="110" width="190" height="80" rx="8" fill="#ffebee" stroke="#d32f2f" stroke-width="2"/>
+  <text x="755" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#b71c1c">舵机接口 J3</text>
+  <text x="755" y="162" text-anchor="middle" font-size="11" fill="#555555">5V / GND</text>
+  <text x="755" y="180" text-anchor="middle" font-size="9" fill="#888888">XH2.54 或 KF301</text>
+
+  <!-- C7 -->
+  <line x1="560" y1="225" x2="560" y2="266" stroke="#d32f2f" stroke-width="3"/>
+  <rect x="492" y="268" width="136" height="62" rx="6" fill="#ffffff" stroke="#d32f2f" stroke-width="1.8"/>
+  <text x="560" y="292" text-anchor="middle" font-size="10" font-weight="bold" fill="#b71c1c">C7 470µF 低ESR</text>
+  <text x="560" y="312" text-anchor="middle" font-size="10" fill="#666666">+ 100nF</text>
+  <line x1="560" y1="330" x2="560" y2="336" stroke="#616161" stroke-width="2.4"/>
+  <use href="#gnd" x="560" y="336"/>
+
+  <!-- D3 -->
+  <line x1="560" y1="225" x2="616" y2="225" stroke="#d32f2f" stroke-width="3"/>
+  <rect x="620" y="195" width="110" height="60" rx="6" fill="#ffffff" stroke="#ef6c00" stroke-width="2"/>
+  <text x="675" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">D3 SS34</text>
+  <text x="675" y="239" text-anchor="middle" font-size="10" fill="#666666">0.35V</text>
+  <line x1="730" y1="225" x2="874" y2="225" stroke="#ef6c00" stroke-width="4" marker-end="url(#arOrange)"/>
+
+  <!-- 逻辑5V母线 -->
+  <line x1="880" y1="225" x2="880" y2="575" stroke="#ef6c00" stroke-width="4"/>
+
+  <!-- Type-C ① -->
+  <rect x="60" y="355" width="150" height="84" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="135" y="382" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">Type-C ①</text>
+  <text x="135" y="402" text-anchor="middle" font-size="11" fill="#1565c0">调试 / UART</text>
+  <text x="135" y="420" text-anchor="middle" font-size="9" fill="#777777">CC1/CC2 → 5.1k ×2</text>
+  <text x="135" y="435" text-anchor="middle" font-size="9" fill="#777777">5V 只供逻辑</text>
+
+  <line x1="210" y1="395" x2="246" y2="395" stroke="#ef6c00" stroke-width="3" marker-end="url(#arOrange)"/>
+  <rect x="250" y="367" width="100" height="56" rx="6" fill="#ffffff" stroke="#ef6c00" stroke-width="1.8"/>
+  <text x="300" y="391" text-anchor="middle" font-size="11" font-weight="bold" fill="#e65100">F1 PTC</text>
+  <text x="300" y="409" text-anchor="middle" font-size="10" fill="#666666">1A</text>
+  <line x1="350" y1="395" x2="396" y2="395" stroke="#ef6c00" stroke-width="3"/>
+  <circle cx="400" cy="395" r="5" fill="#ef6c00"/>
+  <line x1="400" y1="395" x2="400" y2="416" stroke="#616161" stroke-width="2.4"/>
+  <rect x="362" y="418" width="76" height="40" rx="5" fill="#ffffff" stroke="#616161" stroke-width="1.5"/>
+  <text x="400" y="434" text-anchor="middle" font-size="9" fill="#424242">TVS</text>
+  <text x="400" y="450" text-anchor="middle" font-size="8" fill="#777777">SMAJ5.0A</text>
+  <line x1="400" y1="458" x2="400" y2="464" stroke="#616161" stroke-width="2.4"/>
+  <use href="#gnd" x="400" y="464"/>
+
+  <line x1="400" y1="395" x2="636" y2="395" stroke="#ef6c00" stroke-width="3" marker-end="url(#arOrange)"/>
+  <rect x="640" y="365" width="110" height="60" rx="6" fill="#ffffff" stroke="#ef6c00" stroke-width="2"/>
+  <text x="695" y="389" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">D4 SS34</text>
+  <text x="695" y="409" text-anchor="middle" font-size="10" fill="#666666">0.35V</text>
+  <line x1="750" y1="395" x2="874" y2="395" stroke="#ef6c00" stroke-width="4" marker-end="url(#arOrange)"/>
+  <circle cx="880" cy="395" r="5.5" fill="#ef6c00"/>
+
+  <!-- Type-C ② -->
+  <rect x="60" y="490" width="150" height="84" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="135" y="517" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">Type-C ②</text>
+  <text x="135" y="537" text-anchor="middle" font-size="10" fill="#1565c0">ESP32 原生 USB</text>
+  <text x="135" y="555" text-anchor="middle" font-size="9" fill="#777777">CC1/CC2 → 5.1k ×2</text>
+  <text x="135" y="570" text-anchor="middle" font-size="9" fill="#777777">5V 只供逻辑</text>
+
+  <line x1="210" y1="530" x2="246" y2="530" stroke="#ef6c00" stroke-width="3" marker-end="url(#arOrange)"/>
+  <rect x="250" y="502" width="100" height="56" rx="6" fill="#ffffff" stroke="#ef6c00" stroke-width="1.8"/>
+  <text x="300" y="526" text-anchor="middle" font-size="11" font-weight="bold" fill="#e65100">F3 PTC</text>
+  <text x="300" y="544" text-anchor="middle" font-size="10" fill="#666666">1A</text>
+  <line x1="350" y1="530" x2="396" y2="530" stroke="#ef6c00" stroke-width="3"/>
+  <circle cx="400" cy="530" r="5" fill="#ef6c00"/>
+  <line x1="400" y1="530" x2="400" y2="551" stroke="#616161" stroke-width="2.4"/>
+  <rect x="362" y="553" width="76" height="40" rx="5" fill="#ffffff" stroke="#616161" stroke-width="1.5"/>
+  <text x="400" y="569" text-anchor="middle" font-size="9" fill="#424242">TVS</text>
+  <text x="400" y="585" text-anchor="middle" font-size="8" fill="#777777">SMAJ5.0A</text>
+  <line x1="400" y1="593" x2="400" y2="599" stroke="#616161" stroke-width="2.4"/>
+  <use href="#gnd" x="400" y="599"/>
+
+  <line x1="400" y1="530" x2="636" y2="530" stroke="#ef6c00" stroke-width="3" marker-end="url(#arOrange)"/>
+  <rect x="640" y="500" width="110" height="60" rx="6" fill="#ffffff" stroke="#ef6c00" stroke-width="2"/>
+  <text x="695" y="524" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">D6 SS34</text>
+  <text x="695" y="544" text-anchor="middle" font-size="10" fill="#666666">0.35V</text>
+  <line x1="750" y1="530" x2="874" y2="530" stroke="#ef6c00" stroke-width="4" marker-end="url(#arOrange)"/>
+  <circle cx="880" cy="530" r="5.5" fill="#ef6c00"/>
+
+  <!-- TLV62569 -->
+  <line x1="880" y1="575" x2="946" y2="575" stroke="#ef6c00" stroke-width="4" marker-end="url(#arOrange)"/>
+  <rect x="950" y="530" width="190" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="1045" y="560" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b5e20">TLV62569DBVR</text>
+  <text x="1045" y="582" text-anchor="middle" font-size="11" fill="#2e7d32">5V → 3.3V / 2A</text>
+  <text x="1045" y="602" text-anchor="middle" font-size="9" fill="#666666">L 2.2µH　Cout 22µF×2</text>
+
+  <line x1="1140" y1="575" x2="1294" y2="575" stroke="#2e7d32" stroke-width="4" marker-end="url(#arGreen)"/>
+  <text x="1302" y="570" font-size="13" font-weight="bold" fill="#1b5e20">3.3V 母线</text>
+  <text x="1302" y="592" font-size="10" fill="#607d8b">→ ESP32 / CH340K / 舵机板逻辑</text>
+
+  <!-- ================= 面板 2 ================= -->
+  <rect x="30" y="662" width="1540" height="470" rx="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+  <text x="58" y="694" font-size="18" font-weight="bold" fill="#1565c0">② 数据链路</text>
+
+  <rect x="860" y="702" width="440" height="390" rx="10" fill="none" stroke="#9e9e9e" stroke-width="1.6" stroke-dasharray="8,5"/>
+  <text x="874" y="724" font-size="10" fill="#757575">主控板（不在电源板上）</text>
+
+  <!-- Type-C ① 数据 -->
+  <rect x="60" y="722" width="150" height="90" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="135" y="750" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">Type-C ①</text>
+  <text x="135" y="770" text-anchor="middle" font-size="11" fill="#1565c0">调试 / UART</text>
+  <text x="135" y="790" text-anchor="middle" font-size="9" fill="#777777">D+/D− 独立 ESD</text>
+
+  <line x1="210" y1="764" x2="246" y2="764" stroke="#1565c0" stroke-width="3" marker-end="url(#arBlue)"/>
+  <rect x="250" y="734" width="110" height="60" rx="6" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.8"/>
+  <text x="305" y="759" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">ESD</text>
+  <text x="305" y="778" text-anchor="middle" font-size="9" fill="#555555">USBLC6-2SC6</text>
+  <line x1="360" y1="764" x2="406" y2="764" stroke="#1565c0" stroke-width="3" marker-end="url(#arBlue)"/>
+
+  <rect x="410" y="714" width="170" height="100" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="495" y="742" text-anchor="middle" font-size="14" font-weight="bold" fill="#e65100">CH340K</text>
+  <text x="495" y="762" text-anchor="middle" font-size="11" fill="#ef6c00">USB → UART</text>
+  <text x="495" y="780" text-anchor="middle" font-size="9" fill="#777777">V3 接 3.3V（防倒灌）</text>
+  <text x="495" y="798" text-anchor="middle" font-size="9" fill="#777777">ESSOP-10</text>
+
+  <line x1="580" y1="782" x2="894" y2="782" stroke="#6a1b9a" stroke-width="3" marker-end="url(#arPurple)"/>
+  <text x="616" y="770" font-size="10" fill="#4a148c">TXD / RXD / DTR# / RTS#</text>
+
+  <!-- Type-C ② 数据 -->
+  <rect x="60" y="902" width="150" height="90" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="135" y="930" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">Type-C ②</text>
+  <text x="135" y="950" text-anchor="middle" font-size="10" fill="#1565c0">ESP32 原生 USB</text>
+  <text x="135" y="968" text-anchor="middle" font-size="9" fill="#777777">不需要 DTR / RTS</text>
+
+  <line x1="210" y1="944" x2="246" y2="944" stroke="#1565c0" stroke-width="3" marker-end="url(#arBlue)"/>
+  <rect x="250" y="914" width="110" height="60" rx="6" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.8"/>
+  <text x="305" y="939" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">ESD</text>
+  <text x="305" y="958" text-anchor="middle" font-size="9" fill="#555555">USBLC6-2SC6</text>
+  <line x1="360" y1="944" x2="894" y2="944" stroke="#1565c0" stroke-width="3" marker-end="url(#arBlue)"/>
+  <text x="596" y="932" font-size="10" fill="#0d47a1">D+ / D− 直连，不加 1.5k 上拉</text>
+
+  <!-- ESP32 -->
+  <rect x="900" y="742" width="360" height="300" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2.2"/>
+  <text x="1080" y="786" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a148c">ESP32-S3</text>
+  <line x1="925" y1="802" x2="1235" y2="802" stroke="#ce93d8" stroke-width="1.4"/>
+  <text x="1080" y="830" text-anchor="middle" font-size="12" fill="#4a148c">GPIO20 = D+</text>
+  <text x="1080" y="854" text-anchor="middle" font-size="12" fill="#4a148c">GPIO19 = D−</text>
+  <text x="1080" y="892" text-anchor="middle" font-size="12" fill="#4a148c">UART0  RX / TX</text>
+  <text x="1080" y="916" text-anchor="middle" font-size="12" fill="#4a148c">EN / GPIO0</text>
+  <text x="1080" y="952" text-anchor="middle" font-size="10" fill="#7b1fa2">USB-JTAG 可烧录 + 调试</text>
+  <text x="1080" y="974" text-anchor="middle" font-size="10" fill="#7b1fa2">不需要外部上拉电阻</text>
+  <text x="1080" y="1000" text-anchor="middle" font-size="10" fill="#7b1fa2">3.3V 由 TLV62569 提供</text>
+
+  <!-- 底部注意 -->
+  <text x="60" y="1064" font-size="11.5" fill="#455a64">
+    注意 ①：CH340K 那一路需要 DTR# / RTS# 两管自动下载电路（MMBT5551 ×2），建议放在主控板上、紧靠 ESP32 的 EN 与 GPIO0。
+  </text>
+  <text x="60" y="1088" font-size="11.5" fill="#455a64">
+    注意 ②：ESP32 原生 USB 那一路由 USB-JTAG 协议自动复位，完全不需要 DTR/RTS，也不需要那两颗三极管和 100nF。
+  </text>
+  <text x="60" y="1112" font-size="11.5" fill="#455a64">
+    注意 ③：两个 Type-C 可同时插同一台电脑，会枚举出两个 COM 口（CH340 + ESP32 USB），互不干扰。
+  </text>
+
+  <!-- 图例 -->
+  <text x="418" y="1168" font-size="12" font-weight="bold" fill="#455a64">图例</text>
+  <rect x="462" y="1154" width="16" height="16" rx="3" fill="#d32f2f"/>
+  <text x="484" y="1167" font-size="11" fill="#455a64">舵机 5V</text>
+  <rect x="568" y="1154" width="16" height="16" rx="3" fill="#ef6c00"/>
+  <text x="590" y="1167" font-size="11" fill="#455a64">逻辑 5V</text>
+  <rect x="674" y="1154" width="16" height="16" rx="3" fill="#2e7d32"/>
+  <text x="696" y="1167" font-size="11" fill="#455a64">3.3V</text>
+  <rect x="758" y="1154" width="16" height="16" rx="3" fill="#1565c0"/>
+  <text x="780" y="1167" font-size="11" fill="#455a64">USB 数据</text>
+  <rect x="876" y="1154" width="16" height="16" rx="3" fill="#6a1b9a"/>
+  <text x="898" y="1167" font-size="11" fill="#455a64">UART 信号</text>
+  <rect x="1002" y="1154" width="16" height="16" rx="3" fill="#616161"/>
+  <text x="1024" y="1167" font-size="11" fill="#455a64">GND</text>
+</svg>

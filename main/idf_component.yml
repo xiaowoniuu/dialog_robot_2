@@ -1,0 +1,26 @@
+## IDF Component Manager Manifest File
+##
+## 本工程按 ESP-IDF v6.0.x 编写（当前环境 v6.0.3）。
+## 后续阶段按需加入：
+##   espressif/esp_lcd_touch_ft5x06  —— 备用：若不用自研 FT5426 驱动
+##   espressif/led_strip         —— WS2812 灯带（RMT）
+dependencies:
+  idf: '>=6.0'
+
+  # 语音前端（AFE + WakeNet 唤醒词 + AEC/VAD/NS）
+  # ★MultiNet 命令词已弃用：sdkconfig 里 CONFIG_SR_MN_CN_NONE=y，模型不打包
+  # ★版本说明：本工程用的是 IDF v6.0.3。espressif/esp-sr 2.5.0 起才修过
+  #   IDF 6.x 的 Kconfig 兼容问题，所以这里显式要 2.5 以上；
+  #   2.6.0 是当前最新（2026-10-09 发布）。
+  # ⚠️ esp-sr 的模型必须落在独立的 model 分区里 —— 见工程根目录的 partitions.csv，
+  #   没有那个分区，AFE 初始化会直接失败（报 "model partition not found" 一类错误）。
+  espressif/esp-sr: ^2.6.0
+  espressif/usb_host_uvc: ^2
+
+  # ★esp-dl 必须与 esp-sr 的【预编译库】匹配（实测：不能低于 3.3.15）。
+  #   esp-sr 2.6.0 的 libwakenet.a 里引用了 `dl::audio::SpeechFeatureBase`
+  #   （vtable 在 esp-dl 的 audio/speech_features/ 下），这个类在 3.3.12 里还没有
+  #   —— 钉到 3.3.12 会直接链接失败：
+  #     undefined reference to `vtable for dl::audio::SpeechFeatureBase'
+  #   所以这里显式钉 3.3.15（不要随手升级，esp-sr 的预编译库是针对它编的）。
+  espressif/esp-dl: "==3.3.15"

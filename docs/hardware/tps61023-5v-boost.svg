@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1060" width="1200" height="1060"
+     font-family="'Microsoft YaHei','Segoe UI',Arial,sans-serif">
+  <title>TPS61023 5V 升压原理图</title>
+  <defs>
+    <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#0D47A1"/>
+    </linearGradient>
+    <style>
+      .bg{fill:#F7F9FC;stroke:#CFD8DC;stroke-width:3}
+      .wp{fill:none;stroke:#E53935;stroke-width:2.8;stroke-linecap:round}
+      .ws{fill:none;stroke:#1E88E5;stroke-width:2.8;stroke-linecap:round}
+      .wg{fill:none;stroke:#2E7D32;stroke-width:2.8;stroke-linecap:round}
+      .wo{fill:none;stroke:#FB8C00;stroke-width:2.8;stroke-linecap:round}
+      .comp{fill:none;stroke:#37474F;stroke-width:3;stroke-linecap:round}
+      .ref{fill:#ECEFF1;stroke:#37474F;stroke-width:2.6}
+      .rt{font-size:13px;font-weight:700;fill:#37474F}
+      .rv{font-size:12px;fill:#546E7A}
+      .pn{font-size:11px;font-weight:700;fill:#1565C0}
+      .pl{font-size:13px;font-weight:700;fill:#FFFFFF}
+      .fl{font-size:13px;font-weight:700}
+      .lg{font-size:12px;fill:#37474F}
+      .note{font-size:12px;fill:#00695C}
+      .h1{font-size:26px;font-weight:700;fill:#0D47A1}
+      .h2{font-size:13px;fill:#546E7A}
+      .ct{font-weight:700;fill:#FFFFFF}
+    </style>
+  </defs>
+
+  <rect class="bg" x="1.5" y="1.5" width="1197" height="1057" rx="10"/>
+
+  <!-- 标题 -->
+  <text class="h1" x="40" y="58">TPS61023  单节锂电升压 5 V 电源</text>
+  <text class="h2" x="40" y="88">VIN 3.0–4.2 V ｜ VOUT 5.0 V ｜ 峰值 2 A ｜ fsw 1 MHz ｜ V_REF = 0.595 V ｜ 谷值限流 3.7 A</text>
+
+  <!-- 图例 -->
+  <g>
+    <line class="wp" x1="880" y1="52" x2="920" y2="52"/><text class="lg" x="928" y="57">功率网（VBAT / 5V0）</text>
+    <line class="ws" x1="880" y1="80" x2="920" y2="80"/><text class="lg" x="928" y="85">控制与反馈（EN / FB）</text>
+    <line class="wo" x1="880" y1="108" x2="920" y2="108"/><text class="lg" x="928" y="113">开关节点 SW</text>
+    <line class="wg" x1="880" y1="136" x2="920" y2="136"/><text class="lg" x="928" y="141">GND</text>
+  </g>
+
+  <!-- 设计约束 -->
+  <g>
+    <rect x="700" y="230" width="450" height="126" rx="10" fill="#FFFFFF" stroke="#90CAF9" stroke-width="2"/>
+    <text class="rt" x="720" y="258" font-size="14" fill="#0D47A1">设计约束</text>
+    <text class="rv" x="720" y="284">· 峰值 2 A（VIN = 3.7 V）；连续输出建议 ≤ 1.5 A</text>
+    <text class="rv" x="720" y="308">· 电感峰值电流 ≈ 4.3 A，故 Isat 取 ≥ 5 A</text>
+    <text class="rv" x="720" y="332">· FB 从输出电容正端取，远离 SW 与电感</text>
+  </g>
+
+  <!-- ============ 上方：输入与功率路径 ============ -->
+  <g>
+    <rect x="60" y="180" width="120" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="120" y="203" text-anchor="middle" fill="#C62828">VBAT_SW</text>
+  </g>
+  <line class="wp" x1="180" y1="197" x2="420" y2="197"/>
+
+  <!-- CIN1 10uF -->
+  <circle cx="250" cy="197" r="4" fill="#E53935"/>
+  <line class="wp" x1="250" y1="197" x2="250" y2="250"/>
+  <line class="comp" x1="228" y1="250" x2="272" y2="250"/>
+  <line class="comp" x1="228" y1="264" x2="272" y2="264"/>
+  <line class="wg" x1="250" y1="264" x2="250" y2="312"/>
+  <g stroke="#2E7D32" stroke-width="3" stroke-linecap="round">
+    <line x1="232" y1="312" x2="268" y2="312"/>
+    <line x1="239" y1="321" x2="261" y2="321"/>
+    <line x1="246" y1="330" x2="254" y2="330"/>
+  </g>
+  <text class="rt" x="216" y="252" text-anchor="end">CIN1</text>
+  <text class="rv" x="216" y="270" text-anchor="end">10 µF / 10 V</text>
+  <text class="rv" x="216" y="286" text-anchor="end">X5R 0805</text>
+
+  <!-- CIN2 100nF -->
+  <circle cx="340" cy="197" r="4" fill="#E53935"/>
+  <line class="wp" x1="340" y1="197" x2="340" y2="250"/>
+  <line class="comp" x1="318" y1="250" x2="362" y2="250"/>
+  <line class="comp" x1="318" y1="264" x2="362" y2="264"/>
+  <line class="wg" x1="340" y1="264" x2="340" y2="312"/>
+  <g stroke="#2E7D32" stroke-width="3" stroke-linecap="round">
+    <line x1="322" y1="312" x2="358" y2="312"/>
+    <line x1="329" y1="321" x2="351" y2="321"/>
+    <line x1="336" y1="330" x2="344" y2="330"/>
+  </g>
+  <text class="rt" x="374" y="252">CIN2</text>
+  <text class="rv" x="374" y="270">100 nF</text>
+
+  <!-- L1 -->
+  <path class="comp" d="M420,197 A20,20 0 0 1 460,197 A20,20 0 0 1 500,197 A20,20 0 0 1 540,197 A20,20 0 0 1 580,197"/>
+  <text class="rt" x="420" y="160">L1</text>
+  <text class="rv" x="446" y="160">2.2 µH ｜ Isat ≥ 5 A ｜ DCR ≤ 25 mΩ ｜ 屏蔽式 6×6</text>
+
+  <line class="wp" x1="580" y1="197" x2="700" y2="197"/>
+  <g>
+    <rect x="700" y="180" width="120" height="34" rx="8" fill="#FFF3E0" stroke="#FB8C00" stroke-width="2"/>
+    <text class="fl" x="760" y="203" text-anchor="middle" fill="#E65100">SW_5V</text>
+  </g>
+
+  <!-- ============ 芯片 ============ -->
+  <rect x="440" y="380" width="320" height="290" rx="12" fill="url(#chip)" stroke="#0D47A1" stroke-width="2.5"/>
+  <text class="ct" x="600" y="440" text-anchor="middle" font-size="21" letter-spacing="1">TPS61023</text>
+  <text x="600" y="466" text-anchor="middle" font-size="12.5" fill="#E3F2FD">Synchronous Boost Converter</text>
+  <text x="600" y="488" text-anchor="middle" font-size="11.5" fill="#BBDEFB">SOT-563 (DRL) · 6 pin · 1.2×1.6 mm</text>
+  <line x1="474" y1="508" x2="726" y2="508" stroke="#90CAF9" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="600" y="534" text-anchor="middle" font-size="13" fill="#FFFFFF">V_REF = 0.595 V (typ)</text>
+  <text x="600" y="556" text-anchor="middle" font-size="13" fill="#FFFFFF">I_LIM = 3.7 A (valley)</text>
+  <text x="600" y="578" text-anchor="middle" font-size="12.5" fill="#FFFFFF">Iq = 20 µA ｜ 关断 0.1 µA</text>
+
+  <!-- 左侧引脚 -->
+  <line class="ws" x1="340" y1="430" x2="440" y2="430"/>
+  <text class="pn" x="430" y="422" text-anchor="end">3</text>
+  <text class="pl" x="454" y="435">VIN</text>
+
+  <line class="ws" x1="340" y1="520" x2="440" y2="520"/>
+  <text class="pn" x="430" y="512" text-anchor="end">2</text>
+  <text class="pl" x="454" y="525">EN</text>
+
+  <line class="ws" x1="340" y1="610" x2="440" y2="610"/>
+  <text class="pn" x="430" y="602" text-anchor="end">1</text>
+  <text class="pl" x="454" y="615">FB</text>
+
+  <!-- 右侧引脚 -->
+  <line class="wo" x1="760" y1="430" x2="860" y2="430"/>
+  <text class="pn" x="770" y="422">5</text>
+  <text class="pl" x="746" y="435" text-anchor="end">SW</text>
+
+  <line class="wp" x1="760" y1="520" x2="860" y2="520"/>
+  <text class="pn" x="770" y="512">6</text>
+  <text class="pl" x="746" y="525" text-anchor="end">VOUT</text>
+
+  <line class="wg" x1="760" y1="610" x2="860" y2="610"/>
+  <text class="pn" x="770" y="602">4</text>
+  <text class="pl" x="746" y="615" text-anchor="end">GND</text>
+
+  <!-- 引脚网络标签 -->
+  <g>
+    <rect x="200" y="413" width="140" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="270" y="436" text-anchor="middle" fill="#C62828">VBAT_SW</text>
+  </g>
+  <g>
+    <rect x="200" y="503" width="140" height="34" rx="8" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text class="fl" x="270" y="526" text-anchor="middle" fill="#1565C0">EV_5V_EN</text>
+  </g>
+  <g>
+    <rect x="200" y="593" width="140" height="34" rx="8" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text class="fl" x="270" y="616" text-anchor="middle" fill="#1565C0">FB_5V</text>
+  </g>
+  <g>
+    <rect x="860" y="413" width="140" height="34" rx="8" fill="#FFF3E0" stroke="#FB8C00" stroke-width="2"/>
+    <text class="fl" x="930" y="436" text-anchor="middle" fill="#E65100">SW_5V</text>
+  </g>
+  <g>
+    <rect x="860" y="503" width="140" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="930" y="526" text-anchor="middle" fill="#C62828">5V0</text>
+  </g>
+  <g>
+    <rect x="860" y="593" width="140" height="34" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+    <text class="fl" x="930" y="616" text-anchor="middle" fill="#1B5E20">GND</text>
+  </g>
+
+  <!-- ============ 左下：FB 分压 ============ -->
+  <text class="rt" x="60" y="700" font-size="14">① FB 分压（设定 5 V）</text>
+  <g>
+    <rect x="140" y="720" width="110" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="195" y="743" text-anchor="middle" fill="#C62828">5V0</text>
+  </g>
+  <line class="wp" x1="195" y1="754" x2="195" y2="785"/>
+  <rect class="ref" x="181" y="785" width="28" height="64" rx="3"/>
+  <text class="rt" x="222" y="808">R1</text>
+  <text class="rv" x="222" y="826">750 kΩ ±1%</text>
+  <line class="ws" x1="195" y1="849" x2="195" y2="880"/>
+  <circle cx="195" cy="880" r="4.5" fill="#1E88E5"/>
+  <line class="ws" x1="195" y1="880" x2="265" y2="880"/>
+  <g>
+    <rect x="265" y="863" width="120" height="34" rx="8" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text class="fl" x="325" y="886" text-anchor="middle" fill="#1565C0">FB_5V</text>
+  </g>
+  <line class="ws" x1="195" y1="880" x2="195" y2="905"/>
+  <rect class="ref" x="181" y="905" width="28" height="64" rx="3"/>
+  <text class="rt" x="222" y="928">R2</text>
+  <text class="rv" x="222" y="946">100 kΩ ±1%</text>
+  <line class="wg" x1="195" y1="969" x2="195" y2="992"/>
+  <g stroke="#2E7D32" stroke-width="3" stroke-linecap="round">
+    <line x1="177" y1="992" x2="213" y2="992"/>
+    <line x1="184" y1="1001" x2="206" y2="1001"/>
+    <line x1="191" y1="1010" x2="199" y2="1010"/>
+  </g>
+  <text class="note" x="60" y="1042">5.0 V = 0.595 V × (1 + 750k/100k) = 5.06 V</text>
+
+  <!-- ============ 下方中：EN 控制 ============ -->
+  <text class="rt" x="420" y="700" font-size="14">② EN 控制（IO40_EV_5V）</text>
+  <g>
+    <rect x="420" y="720" width="150" height="34" rx="8" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text class="fl" x="495" y="743" text-anchor="middle" fill="#1565C0">IO40_EV_5V</text>
+  </g>
+  <line class="ws" x1="570" y1="737" x2="640" y2="737"/>
+  <rect class="ref" x="640" y="723" width="64" height="28" rx="3"/>
+  <text class="rv" x="672" y="715" text-anchor="middle">100 Ω</text>
+  <line class="ws" x1="704" y1="737" x2="790" y2="737"/>
+  <circle cx="760" cy="737" r="4.5" fill="#1E88E5"/>
+  <g>
+    <rect x="790" y="720" width="150" height="34" rx="8" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text class="fl" x="865" y="743" text-anchor="middle" fill="#1565C0">EV_5V_EN</text>
+  </g>
+  <line class="ws" x1="760" y1="737" x2="760" y2="780"/>
+  <rect class="ref" x="746" y="780" width="28" height="60" rx="3"/>
+  <text class="rt" x="786" y="802">R_EN</text>
+  <text class="rv" x="786" y="820">100 kΩ</text>
+  <line class="wg" x1="760" y1="840" x2="760" y2="862"/>
+  <g stroke="#2E7D32" stroke-width="3" stroke-linecap="round">
+    <line x1="742" y1="862" x2="778" y2="862"/>
+    <line x1="749" y1="871" x2="771" y2="871"/>
+    <line x1="756" y1="880" x2="764" y2="880"/>
+  </g>
+  <text class="note" x="420" y="1042">GPIO40 高 = 5 V 使能；R_EN 保证复位期间默认关断</text>
+
+  <!-- ============ 右下：输出电容 ============ -->
+  <text class="rt" x="1035" y="700" font-size="14" text-anchor="middle">③ 输出电容</text>
+  <g>
+    <rect x="980" y="720" width="110" height="34" rx="8" fill="#FFEBEE" stroke="#E53935" stroke-width="2"/>
+    <text class="fl" x="1035" y="743" text-anchor="middle" fill="#C62828">5V0</text>
+  </g>
+  <line class="wp" x1="1035" y1="754" x2="1035" y2="770"/>
+  <line class="wp" x1="1000" y1="770" x2="1090" y2="770"/>
+  <circle cx="1000" cy="770" r="4.5" fill="#E53935"/>
+  <circle cx="1090" cy="770" r="4.5" fill="#E53935"/>
+  <line class="wp" x1="1000" y1="770" x2="1000" y2="790"/>
+  <line class="wp" x1="1090" y1="770" x2="1090" y2="790"/>
+  <line class="comp" x1="978" y1="790" x2="1022" y2="790"/>
+  <line class="comp" x1="978" y1="804" x2="1022" y2="804"/>
+  <line class="comp" x1="1068" y1="790" x2="1112" y2="790"/>
+  <line class="comp" x1="1068" y1="804" x2="1112" y2="804"/>
+  <line class="wg" x1="1000" y1="804" x2="1000" y2="838"/>
+  <line class="wg" x1="1090" y1="804" x2="1090" y2="838"/>
+  <line class="wg" x1="1000" y1="838" x2="1090" y2="838"/>
+  <g stroke="#2E7D32" stroke-width="3" stroke-linecap="round">
+    <line x1="1027" y1="838" x2="1063" y2="838"/>
+    <line x1="1034" y1="847" x2="1056" y2="847"/>
+    <line x1="1041" y1="856" x2="1049" y2="856"/>
+  </g>
+  <text class="rv" x="1000" y="880" text-anchor="middle">22 µF</text>
+  <text class="rv" x="1090" y="880" text-anchor="middle">22 µF</text>
+  <text class="note" x="960" y="1042">22 µF ×2 + 100 nF</text>
+</svg>

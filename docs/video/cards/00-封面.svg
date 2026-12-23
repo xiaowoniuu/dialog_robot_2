@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1117"/><stop offset="1" stop-color="#171D26"/>
+    </linearGradient>
+    <linearGradient id="line0" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#58A6FF"/><stop offset="1" stop-color="#BC8CFF"/>
+    </linearGradient>
+    <linearGradient id="chip0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F2A37"/><stop offset="1" stop-color="#111821"/>
+    </linearGradient>
+    <pattern id="dot0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#30363D" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg0)"/>
+  <rect width="1920" height="1080" fill="url(#dot0)"/>
+
+  <!-- 芯片图形 -->
+  <g stroke="#30363D" fill="none">
+    <rect x="1380" y="360" width="360" height="360" rx="18" fill="url(#chip0)" stroke="#3D4756" stroke-width="2"/>
+    <rect x="1420" y="400" width="280" height="280" rx="10" stroke="#2A323D"/>
+  </g>
+  <g fill="#58A6FF" opacity="0.85">
+    <rect x="1330" y="410" width="50" height="14" rx="3"/>
+    <rect x="1330" y="460" width="50" height="14" rx="3"/>
+    <rect x="1330" y="510" width="50" height="14" rx="3"/>
+    <rect x="1330" y="560" width="50" height="14" rx="3"/>
+    <rect x="1330" y="610" width="50" height="14" rx="3"/>
+    <rect x="1330" y="660" width="50" height="14" rx="3"/>
+    <rect x="1740" y="410" width="50" height="14" rx="3"/>
+    <rect x="1740" y="460" width="50" height="14" rx="3"/>
+    <rect x="1740" y="510" width="50" height="14" rx="3"/>
+    <rect x="1740" y="560" width="50" height="14" rx="3"/>
+    <rect x="1740" y="610" width="50" height="14" rx="3"/>
+    <rect x="1740" y="660" width="50" height="14" rx="3"/>
+  </g>
+  <text x="1560" y="530" text-anchor="middle" fill="#E6EDF3" font-size="46" font-weight="700"
+        font-family="Microsoft YaHei, PingFang SC, sans-serif">ESP32</text>
+  <text x="1560" y="580" text-anchor="middle" fill="#58A6FF" font-size="34" font-weight="700"
+        font-family="Microsoft YaHei, PingFang SC, sans-serif">S3</text>
+
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="140" y="190" fill="#8B949E" font-size="26" letter-spacing="6">DESKTOP ROBOT / 2026</text>
+
+    <text x="140" y="400" fill="#E6EDF3" font-size="104" font-weight="700">一颗 ESP32-S3</text>
+    <text x="140" y="520" fill="#58A6FF" font-size="66" font-weight="700">做一台会说话的桌面机器人</text>
+
+    <rect x="140" y="580" width="560" height="5" rx="2.5" fill="url(#line0)"/>
+
+    <text x="140" y="660" fill="#8B949E" font-size="32" letter-spacing="2">
+      语音唤醒 · 云端对话 · 表情动画 · 5 路舵机 · 幻彩灯效
+    </text>
+
+    <text x="140" y="930" fill="#6E7681" font-size="26">ESP32-S3-WROOM-1 · N16R8 · 8MB PSRAM / 16MB Flash</text>
+    <text x="1780" y="930" text-anchor="end" fill="#6E7681" font-size="26">00</text>
+  </g>
+</svg>

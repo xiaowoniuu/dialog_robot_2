@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1117"/><stop offset="1" stop-color="#171D26"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg6)"/>
+
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="120" y="150" fill="#58A6FF" font-size="26" letter-spacing="5">TOOLING</text>
+    <text x="120" y="240" fill="#E6EDF3" font-size="76" font-weight="700">四套上位机调试台</text>
+    <text x="120" y="300" fill="#8B949E" font-size="32">真机调试靠猜太慢，所以每个子系统都配了一套界面</text>
+    <line x1="120" y1="340" x2="1800" y2="340" stroke="#21262D" stroke-width="2"/>
+
+    <!-- 1 -->
+    <rect x="120" y="390" width="820" height="290" rx="16" fill="#161B22" stroke="#3FB950" stroke-width="2"/>
+    <text x="160" y="460" fill="#3FB950" font-size="36" font-weight="700">语音调试台</text>
+    <g font-size="26" fill="#8B949E">
+      <text x="160" y="520">看得到麦克风波形、上行电平、AEC 参考</text>
+      <text x="160" y="568">唤醒是否命中、断句在哪、云端返回了什么</text>
+      <text x="160" y="616">—— 排查"喊了没反应"最快的入口</text>
+    </g>
+
+    <!-- 2 -->
+    <rect x="980" y="390" width="820" height="290" rx="16" fill="#161B22" stroke="#D29922" stroke-width="2"/>
+    <text x="1020" y="460" fill="#D29922" font-size="36" font-weight="700">舵机调试台</text>
+    <g font-size="26" fill="#8B949E">
+      <text x="1020" y="520">5 路独立标定：ADC 端点、角度系数、限位</text>
+      <text x="1020" y="568">方向掩码、开环测试、堵转与位置可信度</text>
+      <text x="1020" y="616">参数存进主控 NVS，断电不丢</text>
+    </g>
+
+    <!-- 3 -->
+    <rect x="120" y="710" width="820" height="290" rx="16" fill="#161B22" stroke="#58A6FF" stroke-width="2"/>
+    <text x="160" y="780" fill="#58A6FF" font-size="36" font-weight="700">表情调试台</text>
+    <g font-size="26" fill="#8B949E">
+      <text x="160" y="840">逐帧预览 2bpp 位图动画，实时看帧率与时长</text>
+      <text x="160" y="888">调完一键打包烧进 flash，改完立刻能看</text>
+      <text x="160" y="936">—— 表情是这台的"脸"，值得多花时间</text>
+    </g>
+
+    <!-- 4 -->
+    <rect x="980" y="710" width="820" height="290" rx="16" fill="#161B22" stroke="#BC8CFF" stroke-width="2"/>
+    <text x="1020" y="780" fill="#BC8CFF" font-size="36" font-weight="700">幻彩灯效调试台</text>
+    <g font-size="26" fill="#8B949E">
+      <text x="1020" y="840">唤醒 / 聆听 / 思考 / 说话 / 情绪 各一套配色</text>
+      <text x="1020" y="888">拖亮度、改节奏，满意了直接存场景</text>
+      <text x="1020" y="936">灯环是最便宜的情绪表达器</text>
+    </g>
+
+    <text x="120" y="1055" fill="#6E7681" font-size="26">
+      共同点：全部走串口命令行，一条线就能调，不依赖烧录
+    </text>
+    <text x="1800" y="1055" text-anchor="end" fill="#6E7681" font-size="24">06</text>
+  </g>
+</svg>

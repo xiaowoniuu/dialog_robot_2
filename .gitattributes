@@ -1,0 +1,22 @@
+# 统一按文本处理，换行符交给 git 自动判定；源码统一存 LF
+* text=auto
+
+# Windows 脚本 / Keil 工程保持 CRLF，避免老工具链读不出来
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.uvprojx text eol=crlf
+*.uvoptx  text eol=crlf
+
+# 二进制资源（不做任何换行转换）
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.mp4  binary
+*.mp3  binary
+*.wav  binary
+*.pdf  binary
+*.bin  binary
+*.hex  binary
+*.axf  binary
+*.a    binary

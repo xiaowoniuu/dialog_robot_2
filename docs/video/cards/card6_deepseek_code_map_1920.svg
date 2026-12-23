@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <radialGradient id="glow" cx="70%" cy="-12%" r="72%">
+      <stop offset="0%" stop-color="#2EE6C8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#2EE6C8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161F26"/>
+      <stop offset="100%" stop-color="#111820"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#0B0E12"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- ================= 标题区 ================= -->
+  <text x="100" y="96" font-size="26" font-weight="700" fill="#E0673A" letter-spacing="8">CODE MAP · LLM</text>
+  <text x="100" y="196" font-size="76" font-weight="700" fill="#E8F6F6">代码在哪：一次请求的三件事</text>
+  <text x="100" y="256" font-size="30" fill="#8FA6AC">main/app_llm.c　·　建议倒着读：713 → 643 → 612</text>
+
+  <!-- ================= 卡片 1：拼 system ================= -->
+  <rect x="100" y="290" width="549" height="320" rx="20" fill="url(#cardFill)" stroke="#26343D" stroke-width="2"/>
+  <circle cx="170" cy="360" r="38" fill="none" stroke="#C85A3A" stroke-width="3"/>
+  <text x="170" y="372" font-size="32" font-weight="700" fill="#C85A3A" text-anchor="middle">1</text>
+  <text x="232" y="374" font-size="38" font-weight="700" fill="#E8F6F6">拼 system</text>
+
+  <text x="140" y="418" font-size="24" font-family="Consolas, monospace" fill="#2EE6C8">llm_do_ask() · L612</text>
+  <text x="140" y="484" font-size="28" fill="#8FA6AC">
+    <tspan x="140" dy="0">时间 + 电量 + 天气</tspan>
+    <tspan x="140" dy="44" fill="#5A6C73" font-size="26">加情绪标记要求与触发词表</tspan>
+    <tspan x="140" dy="38" fill="#5A6C73" font-size="26">→ 引号和反斜杠就地替换</tspan>
+  </text>
+
+  <!-- ================= 卡片 2：拼 messages ================= -->
+  <rect x="685" y="290" width="549" height="320" rx="20" fill="url(#cardFill)" stroke="#26343D" stroke-width="2"/>
+  <circle cx="755" cy="360" r="38" fill="none" stroke="#D69A2D" stroke-width="3"/>
+  <text x="755" y="372" font-size="32" font-weight="700" fill="#D69A2D" text-anchor="middle">2</text>
+  <text x="817" y="374" font-size="38" font-weight="700" fill="#E8F6F6">拼 messages</text>
+
+  <text x="725" y="418" font-size="24" font-family="Consolas, monospace" fill="#2EE6C8">llm_do_ask() · L643</text>
+  <text x="725" y="484" font-size="28" fill="#8FA6AC">
+    <tspan x="725" dy="0">system + 最近 4 轮 + 当前问题</tspan>
+    <tspan x="725" dy="44" fill="#5A6C73" font-size="26">历史存纯净原文，拼时才转义</tspan>
+    <tspan x="725" dy="38" fill="#5A6C73" font-size="26">→ max_tokens 512，stream false</tspan>
+  </text>
+
+  <!-- ================= 卡片 3：发送与解析 ================= -->
+  <rect x="1270" y="290" width="549" height="320" rx="20" fill="url(#cardFill)" stroke="#26343D" stroke-width="2"/>
+  <circle cx="1340" cy="360" r="38" fill="none" stroke="#3E76C4" stroke-width="3"/>
+  <text x="1340" y="372" font-size="32" font-weight="700" fill="#3E76C4" text-anchor="middle">3</text>
+  <text x="1402" y="374" font-size="38" font-weight="700" fill="#E8F6F6">发送与解析</text>
+
+  <text x="1310" y="418" font-size="24" font-family="Consolas, monospace" fill="#2EE6C8">L713 发送　L795 取正文</text>
+  <text x="1310" y="484" font-size="28" fill="#8FA6AC">
+    <tspan x="1310" dy="0">Bearer 鉴权，超时 40s</tspan>
+    <tspan x="1310" dy="44" fill="#5A6C73" font-size="26">日志拆三段：建连 / 发送 / 等</tspan>
+    <tspan x="1310" dy="38" fill="#5A6C73" font-size="26">→ 400/401/402 分别给提示</tspan>
+  </text>
+
+  <!-- ================= 调用链 ================= -->
+  <rect x="100" y="670" width="296" height="80" rx="16" fill="#101820" stroke="#26343D" stroke-width="2"/>
+  <text x="248" y="708" font-size="24" font-family="Consolas, monospace" fill="#E8F6F6" text-anchor="middle">app_nls</text>
+  <text x="248" y="736" font-size="20" fill="#5A6C73" text-anchor="middle">识别出文字</text>
+  <text x="426" y="722" font-size="34" fill="#2EE6C8" text-anchor="middle">→</text>
+
+  <rect x="456" y="670" width="296" height="80" rx="16" fill="#101820" stroke="#26343D" stroke-width="2"/>
+  <text x="604" y="708" font-size="24" font-family="Consolas, monospace" fill="#E8F6F6" text-anchor="middle">app_llm_ask()</text>
+  <text x="604" y="736" font-size="20" fill="#5A6C73" text-anchor="middle">L1036 · 异步投递</text>
+  <text x="782" y="722" font-size="34" fill="#2EE6C8" text-anchor="middle">→</text>
+
+  <rect x="812" y="670" width="296" height="80" rx="16" fill="#101820" stroke="#26343D" stroke-width="2"/>
+  <text x="960" y="708" font-size="24" font-family="Consolas, monospace" fill="#E8F6F6" text-anchor="middle">llm_task()</text>
+  <text x="960" y="736" font-size="20" fill="#5A6C73" text-anchor="middle">L805 · 栈在 PSRAM</text>
+  <text x="1138" y="722" font-size="34" fill="#2EE6C8" text-anchor="middle">→</text>
+
+  <rect x="1168" y="670" width="296" height="80" rx="16" fill="#101820" stroke="#26343D" stroke-width="2"/>
+  <text x="1316" y="708" font-size="24" font-family="Consolas, monospace" fill="#E8F6F6" text-anchor="middle">llm_do_ask()</text>
+  <text x="1316" y="736" font-size="20" fill="#5A6C73" text-anchor="middle">L540 · 发 POST</text>
+  <text x="1494" y="722" font-size="34" fill="#2EE6C8" text-anchor="middle">→</text>
+
+  <rect x="1524" y="670" width="296" height="80" rx="16" fill="#101820" stroke="#26343D" stroke-width="2"/>
+  <text x="1672" y="708" font-size="24" font-family="Consolas, monospace" fill="#2EE6C8" text-anchor="middle">app_tts 播报</text>
+  <text x="1672" y="736" font-size="20" fill="#5A6C73" text-anchor="middle">念出回答</text>
+
+  <!-- ================= 底部左：配置与开关 ================= -->
+  <rect x="100" y="820" width="842" height="210" rx="20" fill="#101820" stroke="#222F38" stroke-width="2"/>
+  <text x="140" y="876" font-size="30" font-weight="700" fill="#E8F6F6">配置与开关</text>
+  <text x="140" y="928" font-size="26" fill="#8FA6AC">
+    <tspan x="140" dy="0"><tspan font-family="Consolas, monospace" fill="#2EE6C8">app_config.h</tspan>　L539 域名 / L546 模型 / L550 上限 / L562 超时</tspan>
+    <tspan x="140" dy="40"><tspan font-family="Consolas, monospace" fill="#E8F6F6">NVS</tspan>　命名空间 "llm"，key = API Key</tspan>
+    <tspan x="140" dy="40"><tspan font-family="Consolas, monospace" fill="#E8F6F6">APP_LLM_ENABLE</tspan>　0 = 全部空实现</tspan>
+  </text>
+
+  <!-- ================= 底部右：细节 ================= -->
+  <rect x="978" y="820" width="842" height="210" rx="20" fill="#101820" stroke="#222F38" stroke-width="2"/>
+  <text x="1018" y="876" font-size="30" font-weight="700" fill="#E8F6F6">三个值得讲的细节</text>
+  <text x="1018" y="928" font-size="26" fill="#8FA6AC">
+    <tspan x="1018" dy="0">模型看不见现场：电量 / 天气必须拼进 system</tspan>
+    <tspan x="1018" dy="34">4 轮记忆，静默 2 分钟自动忘掉上文</tspan>
+    <tspan x="1018" dy="34" fill="#5A6C73" font-size="24">任务栈 10KB 放 PSRAM —— TLS 握手会爆 4KB 栈</tspan>
+  </text>
+
+</svg>

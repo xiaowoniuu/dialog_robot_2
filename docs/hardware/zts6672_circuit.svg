@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="760" viewBox="0 0 1060 760">
+  <style>
+    .bg      { fill:#ffffff; }
+    .frame   { fill:none; stroke:#cfd8dc; stroke-width:2; }
+    .t-title { font:700 19px "Microsoft YaHei","Segoe UI",sans-serif; fill:#102027; }
+    .t-sub   { font:12.5px "Microsoft YaHei","Segoe UI",sans-serif; fill:#546e7a; }
+    .t-h     { font:700 13.5px "Microsoft YaHei","Segoe UI",sans-serif; fill:#e65100; }
+    .t-note  { font:12.5px "Microsoft YaHei","Segoe UI",sans-serif; fill:#263238; }
+    .t-small { font:11px "Microsoft YaHei","Segoe UI",sans-serif; fill:#78909c; }
+    .t-foot  { font:11px "Microsoft YaHei","Segoe UI",sans-serif; fill:#607d8b; }
+    .t-pin   { font:700 12px "Consolas","Courier New",monospace; fill:#263238; }
+    .t-sig   { font:700 12px "Consolas","Courier New",monospace; fill:#1565c0; }
+    .t-val   { font:11.5px "Consolas","Courier New",monospace; fill:#37474f; }
+    .t-pwr   { font:700 13px "Consolas","Courier New",monospace; fill:#c62828; }
+    .t-pur   { font:11px "Microsoft YaHei","Segoe UI",sans-serif; fill:#6a1b9a; }
+    .w       { fill:none; stroke:#263238; stroke-width:2; }
+    .pwr     { fill:none; stroke:#c62828; stroke-width:2.4; }
+    .sig     { fill:none; stroke:#1565c0; stroke-width:2; }
+    .dash    { fill:none; stroke:#6a1b9a; stroke-width:2; stroke-dasharray:7 4; }
+    .comp    { fill:#ffffff; stroke:#263238; stroke-width:2; }
+    .box     { fill:#fafafa; stroke:#37474f; stroke-width:2.2; }
+    .dot     { fill:#263238; }
+  </style>
+
+  <defs>
+    <g id="gnd">
+      <line x1="0" y1="0" x2="0" y2="10" class="w"/>
+      <line x1="-11" y1="10" x2="11" y2="10" class="w"/>
+      <line x1="-7" y1="15" x2="7" y2="15" class="w"/>
+      <line x1="-3" y1="20" x2="3" y2="20" class="w"/>
+    </g>
+    <g id="cap">
+      <line x1="-17" y1="0" x2="17" y2="0" class="w"/>
+      <line x1="-17" y1="10" x2="17" y2="10" class="w"/>
+    </g>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1060" height="760"/>
+  <rect class="frame" x="12" y="12" width="1036" height="736" rx="10"/>
+
+  <!-- ==================== 标题 ==================== -->
+  <text class="t-title" x="36" y="46">ZTS6672 数字 MEMS 麦克风 · 外围参考电路（I2S → ESP32-S3）</text>
+  <text class="t-sub"   x="36" y="70">I2S / TDM · 24bit 左对齐 · −26 dBFS · 1.6~3.6V · 3.5×2.65×0.98mm · pin-to-pin 兼容 ICS-43434</text>
+
+  <!-- ==================== 电源：3V3 → FB1 → C1/C2 → VDD ==================== -->
+  <text class="t-pwr" x="36" y="122">3V3</text>
+  <path class="pwr" d="M 76 118 L 196 118"/>
+
+  <text class="t-val" x="182" y="102">FB1  600Ω@100MHz</text>
+  <rect class="comp" x="196" y="108" width="44" height="20" rx="2"/>
+
+  <path class="pwr" d="M 240 118 L 580 118"/>
+  <path class="pwr" d="M 580 118 L 580 250"/>
+  <circle class="dot" cx="330" cy="118" r="3.5"/>
+  <circle class="dot" cx="430" cy="118" r="3.5"/>
+
+  <!-- C1 -->
+  <path class="w" d="M 330 118 L 330 152"/>
+  <use href="#cap" x="330" y="152"/>
+  <path class="w" d="M 330 162 L 330 196"/>
+  <use href="#gnd" x="330" y="196"/>
+  <text class="t-val" x="356" y="150">C1  0.1µF</text>
+  <text class="t-small" x="356" y="166">紧贴 VDD 脚（&lt;3mm）</text>
+
+  <!-- C2 -->
+  <path class="w" d="M 430 118 L 430 152"/>
+  <use href="#cap" x="430" y="152"/>
+  <path class="w" d="M 430 162 L 430 196"/>
+  <use href="#gnd" x="430" y="196"/>
+  <text class="t-val" x="456" y="150">C2  10µF</text>
+  <text class="t-small" x="456" y="166">10V X5R，就近放置</text>
+
+  <text class="t-pwr" x="594" y="242">VDD = 3.3V（严禁 5V）</text>
+
+  <!-- ==================== 麦克风本体 ==================== -->
+  <rect class="box" x="480" y="250" width="170" height="150" rx="8"/>
+  <text class="t-pin" x="565" y="300" text-anchor="middle" style="font-size:15px">U1  ZTS6672</text>
+  <text class="t-small" x="565" y="320" text-anchor="middle">I2S MEMS MIC</text>
+  <text class="t-small" x="565" y="338" text-anchor="middle">3.5 × 2.65 × 0.98</text>
+  <text class="t-small" x="565" y="356" text-anchor="middle">底部进音 · 全指向</text>
+
+  <!-- 顶部 VDD 引脚 -->
+  <text class="t-sig" x="572" y="268">VDD ⑥</text>
+
+  <!-- 右侧三根信号 -->
+  <path class="sig" d="M 650 290 L 700 290"/>
+  <path class="sig" d="M 740 290 L 800 290"/>
+  <rect class="comp" x="700" y="282" width="40" height="16" rx="2"/>
+  <text class="t-val" x="700" y="276">R1  33Ω</text>
+  <text class="t-sig" x="642" y="286" text-anchor="end">SCK ①</text>
+
+  <path class="sig" d="M 650 330 L 700 330"/>
+  <path class="sig" d="M 740 330 L 800 330"/>
+  <rect class="comp" x="700" y="322" width="40" height="16" rx="2"/>
+  <text class="t-val" x="700" y="316">R3  33Ω（可选，抑制振铃）</text>
+  <text class="t-sig" x="642" y="326" text-anchor="end">SD ②</text>
+
+  <path class="sig" d="M 650 370 L 700 370"/>
+  <path class="sig" d="M 740 370 L 800 370"/>
+  <rect class="comp" x="700" y="362" width="40" height="16" rx="2"/>
+  <text class="t-val" x="700" y="356">R2  33Ω</text>
+  <text class="t-sig" x="642" y="366" text-anchor="end">WS ③</text>
+
+  <!-- 底部 GND -->
+  <path class="w" d="M 530 400 L 530 440"/>
+  <use href="#gnd" x="530" y="440"/>
+  <text class="t-sig" x="494" y="290" text-anchor="end" style="fill:#263238">GND ⑤</text>
+
+  <!-- 底部 LR 声道选择 -->
+  <path class="dash" d="M 610 400 L 610 440"/>
+  <circle class="dot" cx="610" cy="440" r="3.5"/>
+  <text class="t-pur" x="622" y="436">LR ④ 二选一，不可悬空</text>
+
+  <path class="w" d="M 610 440 L 690 440 L 690 462"/>
+  <use href="#gnd" x="690" y="462"/>
+  <text class="t-note" x="710" y="470">接 GND → 左声道 (L)</text>
+
+  <path class="dash" d="M 610 440 L 530 440 L 530 462"/>
+  <path class="pwr" d="M 530 462 L 530 476"/>
+  <text class="t-pwr" x="508" y="492">3V3</text>
+  <text class="t-note" x="432" y="512">接 3V3 → 右声道 (R)</text>
+
+  <!-- ==================== ESP32-S3 ==================== -->
+  <text class="t-pin" x="802" y="242">ESP32-S3（I2S1 · Master）</text>
+  <rect class="box" x="800" y="250" width="190" height="150" rx="8"/>
+  <text class="t-sig" x="816" y="294">IO47  BCLK</text>
+  <text class="t-sig" x="816" y="334">IO48  DIN</text>
+  <text class="t-sig" x="816" y="374">IO38  WS</text>
+  <text class="t-small" x="816" y="392">16 kHz · 32bit slot · Philips</text>
+
+  <path class="w" d="M 895 400 L 895 424"/>
+  <use href="#gnd" x="895" y="424"/>
+  <text class="t-small" x="908" y="438">GND</text>
+
+  <!-- ==================== 要点 ==================== -->
+  <rect x="36" y="545" width="990" height="190" rx="8" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+  <text class="t-h" x="54" y="572">布板与接线要点</text>
+
+  <text class="t-note" x="54"  y="600">① VDD = 3.3V，严禁接 DC 5V（芯片绝对最大 3.6V）</text>
+  <text class="t-note" x="54"  y="624">② C1 0.1µF 距 VDD 脚 3mm 内，C2 10µF 就近</text>
+  <text class="t-note" x="54"  y="648">③ FB1 + C2 组成电源滤波，抑制 LCD / LED 开关噪声</text>
+  <text class="t-note" x="54"  y="672">④ SCK/WS/SD 走线短、直、等长，远离 IO11/IO12</text>
+
+  <text class="t-note" x="548" y="600">⑤ LR 必须接固定电平，悬空时芯片不驱动 SD</text>
+  <text class="t-note" x="548" y="624">⑥ 双麦阵列：两只麦的 LR 必须接相反电平</text>
+  <text class="t-note" x="548" y="648">⑦ SD 是三态输出，只接 DIN，不要并电容/上拉</text>
+  <text class="t-note" x="548" y="672">⑧ 固件对应：BCLK=IO47  WS=IO38  DIN=IO48</text>
+
+  <text class="t-foot" x="54" y="702">脚号按 ICS-43434 参考排布（①SCK ②SD ③WS ④LR ⑤GND ⑥VDD）；ZTS6672 与其 pin-to-pin 兼容，投产前请以 datasheet 复核。</text>
+  <text class="t-foot" x="54" y="722">排查口诀：BCLK/WS 有波形而 SD 恒 0 → 先量 VDD 与 LR；VDD/LR 正常仍恒 0 → 查 SD 焊点与走线（可用 IO48 短接 IO47 验证引脚通路）。</text>
+</svg>

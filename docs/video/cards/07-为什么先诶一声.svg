@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1117"/><stop offset="1" stop-color="#171D26"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg7)"/>
+
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="120" y="150" fill="#58A6FF" font-size="26" letter-spacing="5">LATENCY</text>
+    <text x="120" y="240" fill="#E6EDF3" font-size="76" font-weight="700">为什么先"诶"一声</text>
+    <text x="120" y="300" fill="#8B949E" font-size="32">等云端合成回来再开口，就不像"被叫醒"，像"反应慢半拍"</text>
+    <line x1="120" y1="340" x2="1800" y2="340" stroke="#21262D" stroke-width="2"/>
+
+    <!-- 刻度 -->
+    <g stroke="#21262D" stroke-width="2">
+      <line x1="420" y1="400" x2="420" y2="820"/>
+      <line x1="1028" y1="400" x2="1028" y2="820" stroke-dasharray="6 6"/>
+      <line x1="1700" y1="400" x2="1700" y2="820" stroke-dasharray="6 6"/>
+    </g>
+    <text x="420" y="860" text-anchor="middle" fill="#6E7681" font-size="24">0 ms</text>
+    <text x="1028" y="860" text-anchor="middle" fill="#6E7681" font-size="24">380 ms</text>
+    <text x="1700" y="860" text-anchor="middle" fill="#6E7681" font-size="24">800 ms</text>
+
+    <!-- 方案 A -->
+    <text x="120" y="480" fill="#F85149" font-size="32" font-weight="600">等云端 TTS</text>
+    <text x="120" y="520" fill="#8B949E" font-size="24">唤醒 → 上行 → 识别</text>
+    <text x="120" y="554" fill="#8B949E" font-size="24">→ 大模型 → 合成 → 出声</text>
+    <rect x="420" y="440" width="1280" height="70" rx="10" fill="#3A1D1D" stroke="#F85149" stroke-width="2"/>
+    <text x="450" y="486" fill="#F85149" font-size="26">
+      仅 TTS 一次往返就要 300~800 ms，还不含识别与大模型
+    </text>
+
+    <!-- 方案 B -->
+    <text x="120" y="700" fill="#3FB950" font-size="32" font-weight="600">本地应答音</text>
+    <text x="120" y="740" fill="#8B949E" font-size="24">唤醒 → 本地 PCM</text>
+    <text x="120" y="774" fill="#8B949E" font-size="24">→ 出声（不联网）</text>
+    <rect x="420" y="660" width="608" height="70" rx="10" fill="#16301E" stroke="#3FB950" stroke-width="2"/>
+    <text x="450" y="706" fill="#3FB950" font-size="26">唤醒后约 380 ms 就能开口</text>
+
+    <!-- 结论 -->
+    <rect x="120" y="905" width="1680" height="110" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+    <text x="156" y="950" fill="#E6EDF3" font-size="27">
+      这段"诶"是提前用同一个音色合成好、烘进固件的 8.6KB PCM
+    </text>
+    <text x="156" y="992" fill="#8B949E" font-size="27">
+      代价只有几 KB flash，换来的是"被叫醒后立刻应一声"的自然感
+    </text>
+
+    <text x="1800" y="1060" text-anchor="end" fill="#6E7681" font-size="24">07</text>
+  </g>
+</svg>

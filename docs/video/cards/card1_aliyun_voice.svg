@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <radialGradient id="glow" cx="72%" cy="-10%" r="75%">
+      <stop offset="0%" stop-color="#2EE6C8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#2EE6C8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151E25"/>
+      <stop offset="100%" stop-color="#111820"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="#0B0E12"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- ===== 标题区 ===== -->
+  <text x="99" y="78" font-size="23" font-weight="700" fill="#E0673A" letter-spacing="6">CLOUD · ASR / TTS</text>
+  <text x="99" y="160" font-size="64" font-weight="700" fill="#E8F6F6">让机器人听懂，也会开口</text>
+  <text x="99" y="224" font-size="26" fill="#8FA6AC">上行一句话 PCM，下行一行文字；回答再合成人声，边收边播</text>
+
+  <!-- ===== 卡片 1 ===== -->
+  <rect x="99" y="267" width="1402" height="163" rx="17" fill="url(#cardFill)" stroke="#26343D" stroke-width="2"/>
+  <circle cx="173" cy="348.5" r="32" fill="none" stroke="#C85A3A" stroke-width="2.6"/>
+  <text x="173" y="359" font-size="27" font-weight="700" fill="#C85A3A" text-anchor="middle">1</text>
+  <text x="236" y="325" font-size="29" font-weight="700" fill="#E8F6F6">
+    <tspan x="236" dy="0">两跳鉴权 · 门票 24 小时</tspan>
+    <tspan x="236" dy="33" font-size="23.3" font-weight="400" fill="#8FA6AC">AK/SK 签 CreateToken 换 Token；识别与合成共用一张，不重复换票</tspan>
+    <tspan x="236" dy="29" font-size="23.3" font-weight="400" fill="#2EE6C8">→ 少一次 TLS 往返，也避免旧票串号（40000001）</tspan>
+  </text>
+
+  <!-- ===== 卡片 2 ===== -->
+  <rect x="99" y="456" width="1402" height="163" rx="17" fill="url(#cardFill)" stroke="#26343D" stroke-width="2"/>
+  <circle cx="173" cy="537.5" r="32" fill="none" stroke="#D69A2D" stroke-width="2.6"/>
+  <text x="173" y="548" font-size="27" font-weight="700" fill="#D69A2D" text-anchor="middle">2</text>
+  <text x="236" y="514" font-size="29" font-weight="700" fill="#E8F6F6">
+    <tspan x="236" dy="0">格式对齐 · 16k / 16bit / 单声道</tspan>
+    <tspan x="236" dy="33" font-size="23.3" font-weight="400" fill="#8FA6AC">上行裸 PCM 直传不用转码；下行 mp3 32kbps 由设备端解码</tspan>
+    <tspan x="236" dy="29" font-size="23.3" font-weight="400" fill="#2EE6C8">→ 9.8 秒的话：pcm 313KB / mp3 39KB，abort 最多丢 64ms</tspan>
+  </text>
+
+  <!-- ===== 卡片 3 ===== -->
+  <rect x="99" y="645" width="1402" height="163" rx="17" fill="url(#cardFill)" stroke="#26343D" stroke-width="2"/>
+  <circle cx="173" cy="726.5" r="32" fill="none" stroke="#3E76C4" stroke-width="2.6"/>
+  <text x="173" y="737" font-size="27" font-weight="700" fill="#3E76C4" text-anchor="middle">3</text>
+  <text x="236" y="703" font-size="29" font-weight="700" fill="#E8F6F6">
+    <tspan x="236" dy="0">握手的账 · 1.8s 降到 0.2s</tspan>
+    <tspan x="236" dy="33" font-size="23.3" font-weight="400" fill="#8FA6AC">内置证书包含 100+ 条根证书，每次握手逐条匹配；只嵌阿里云两条</tspan>
+    <tspan x="236" dy="29" font-size="23.3" font-weight="400" fill="#2EE6C8">→ 3.2KB 换来 0.2s；一句对话要握手 2~3 次，省下的是整秒级</tspan>
+  </text>
+
+  <text x="1500" y="860" font-size="22" fill="#5A6C73" text-anchor="end">01</text>
+</svg>

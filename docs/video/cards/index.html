@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>dialog_robot · 视频讲解卡</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 32px;
+    background: #0b0e13;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #e6edf3;
+  }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+  p.hint { color: #6e7681; font-size: 14px; margin: 0 0 28px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 20px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+    overflow: hidden; transition: border-color .15s, transform .15s;
+  }
+  a.card:hover { border-color: #58a6ff; transform: translateY(-2px); }
+  a.card img { display: block; width: 100%; height: auto; background: #0d1117; }
+  .cap { padding: 10px 14px; font-size: 14px; color: #8b949e; }
+</style>
+</head>
+<body>
+  <h1>dialog_robot · 视频讲解卡</h1>
+  <p class="hint">1920×1080 · 点击卡片打开原图（浏览器里可直接右键“图片另存为”或打印成 PDF）</p>
+
+  <div class="grid">
+    <a class="card" href="00-封面.svg"><img src="00-封面.svg" alt="封面"><div class="cap">00 · 封面</div></a>
+    <a class="card" href="01-硬件构成.svg"><img src="01-硬件构成.svg" alt="硬件构成"><div class="cap">01 · 硬件构成</div></a>
+    <a class="card" href="02-语音链路.svg"><img src="02-语音链路.svg" alt="语音链路"><div class="cap">02 · 语音链路</div></a>
+    <a class="card" href="03-双核任务分布.svg"><img src="03-双核任务分布.svg" alt="双核任务分布"><div class="cap">03 · 双核任务分布</div></a>
+    <a class="card" href="04-两个版本.svg"><img src="04-两个版本.svg" alt="两个版本"><div class="cap">04 · 两个版本</div></a>
+    <a class="card" href="05-舵机闭环.svg"><img src="05-舵机闭环.svg" alt="舵机闭环"><div class="cap">05 · 舵机闭环</div></a>
+    <a class="card" href="06-四套调试台.svg"><img src="06-四套调试台.svg" alt="四套调试台"><div class="cap">06 · 四套调试台</div></a>
+    <a class="card" href="07-为什么先诶一声.svg"><img src="07-为什么先诶一声.svg" alt="为什么先诶一声"><div class="cap">07 · 为什么先“诶”一声</div></a>
+    <a class="card" href="08-核心物料.svg"><img src="08-核心物料.svg" alt="核心物料"><div class="cap">08 · 核心物料</div></a>
+    <a class="card" href="09-三个坑.svg"><img src="09-三个坑.svg" alt="三个坑"><div class="cap">09 · 三个坑</div></a>
+    <a class="card" href="10-复刻三档.svg"><img src="10-复刻三档.svg" alt="复刻三档"><div class="cap">10 · 复刻三档</div></a>
+  </div>
+</body>
+</html>

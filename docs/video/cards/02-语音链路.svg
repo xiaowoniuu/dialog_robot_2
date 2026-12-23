@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1117"/><stop offset="1" stop-color="#171D26"/>
+    </linearGradient>
+    <marker id="ar2" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#58A6FF"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg2)"/>
+
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="120" y="150" fill="#58A6FF" font-size="26" letter-spacing="5">PIPELINE</text>
+    <text x="120" y="240" fill="#E6EDF3" font-size="76" font-weight="700">语音链路</text>
+    <text x="120" y="300" fill="#8B949E" font-size="32">从喊出名字，到听见回答，中间经过了 6 步</text>
+    <line x1="120" y1="340" x2="1800" y2="340" stroke="#21262D" stroke-width="2"/>
+
+    <!-- 云端边界 -->
+    <rect x="650" y="430" width="860" height="250" rx="18" fill="#1A2230" stroke="#3D4756" stroke-width="2" stroke-dasharray="10 8"/>
+    <text x="1080" y="480" text-anchor="middle" fill="#BC8CFF" font-size="28" font-weight="600">云端（必须联网）</text>
+
+    <!-- 六个步骤 -->
+    <g>
+      <rect x="120" y="505" width="240" height="130" rx="14" fill="#161B22" stroke="#3FB950" stroke-width="2"/>
+      <text x="240" y="560" text-anchor="middle" fill="#E6EDF3" font-size="32" font-weight="600">① 唤醒词</text>
+      <text x="240" y="605" text-anchor="middle" fill="#8B949E" font-size="24">本地离线检测</text>
+
+      <rect x="400" y="505" width="240" height="130" rx="14" fill="#161B22" stroke="#3FB950" stroke-width="2"/>
+      <text x="520" y="560" text-anchor="middle" fill="#E6EDF3" font-size="32" font-weight="600">② 录音</text>
+      <text x="520" y="605" text-anchor="middle" fill="#8B949E" font-size="24">16kHz / 16bit 单声道</text>
+
+      <rect x="680" y="505" width="240" height="130" rx="14" fill="#1F1A2E" stroke="#BC8CFF" stroke-width="2"/>
+      <text x="800" y="560" text-anchor="middle" fill="#E6EDF3" font-size="32" font-weight="600">③ 语音识别</text>
+      <text x="800" y="605" text-anchor="middle" fill="#8B949E" font-size="24">阿里云 NLS</text>
+
+      <rect x="960" y="505" width="240" height="130" rx="14" fill="#1F1A2E" stroke="#BC8CFF" stroke-width="2"/>
+      <text x="1080" y="560" text-anchor="middle" fill="#E6EDF3" font-size="32" font-weight="600">④ 大模型</text>
+      <text x="1080" y="605" text-anchor="middle" fill="#8B949E" font-size="24">生成口语化回答</text>
+
+      <rect x="1240" y="505" width="240" height="130" rx="14" fill="#1F1A2E" stroke="#BC8CFF" stroke-width="2"/>
+      <text x="1360" y="560" text-anchor="middle" fill="#E6EDF3" font-size="32" font-weight="600">⑤ 语音合成</text>
+      <text x="1360" y="605" text-anchor="middle" fill="#8B949E" font-size="24">TTS · 与应答音同音色</text>
+
+      <rect x="1520" y="505" width="240" height="130" rx="14" fill="#161B22" stroke="#3FB950" stroke-width="2"/>
+      <text x="1640" y="560" text-anchor="middle" fill="#E6EDF3" font-size="32" font-weight="600">⑥ 喇叭</text>
+      <text x="1640" y="605" text-anchor="middle" fill="#8B949E" font-size="24">MAX98357A · I2S</text>
+    </g>
+
+    <!-- 箭头 -->
+    <g stroke="#58A6FF" stroke-width="3" marker-end="url(#ar2)">
+      <line x1="362" y1="570" x2="394" y2="570"/>
+      <line x1="642" y1="570" x2="674" y2="570"/>
+      <line x1="922" y1="570" x2="954" y2="570"/>
+      <line x1="1202" y1="570" x2="1234" y2="570"/>
+      <line x1="1482" y1="570" x2="1514" y2="570"/>
+    </g>
+
+    <!-- 底部结论 -->
+    <g>
+      <rect x="120" y="740" width="780" height="180" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+      <text x="156" y="800" fill="#3FB950" font-size="28" font-weight="600">设备端做两件事</text>
+      <text x="156" y="852" fill="#8B949E" font-size="28">唤醒词离线检测 + 录音上行；不依赖网络</text>
+      <text x="156" y="896" fill="#8B949E" font-size="28">所以断网时仍能被唤醒、仍会转头应答</text>
+    </g>
+    <g>
+      <rect x="920" y="740" width="880" height="180" rx="14" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+      <text x="956" y="800" fill="#BC8CFF" font-size="28" font-weight="600">云端负责理解与表达</text>
+      <text x="956" y="852" fill="#8B949E" font-size="28">识别 → 推理 → 合成，三段都在网络另一头</text>
+      <text x="956" y="896" fill="#8B949E" font-size="28">一次往返就是几百毫秒起步，这决定了后面的取舍</text>
+    </g>
+
+    <line x1="120" y1="985" x2="1800" y2="985" stroke="#21262D" stroke-width="2"/>
+    <text x="120" y="1030" fill="#6E7681" font-size="24">dialog_robot · 语音链路</text>
+    <text x="1800" y="1030" text-anchor="end" fill="#6E7681" font-size="24">02</text>
+  </g>
+</svg>

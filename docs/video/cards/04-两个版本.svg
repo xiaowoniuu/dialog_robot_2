@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1117"/><stop offset="1" stop-color="#171D26"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg4)"/>
+
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="120" y="150" fill="#58A6FF" font-size="26" letter-spacing="5">TWO VARIANTS</text>
+    <text x="120" y="240" fill="#E6EDF3" font-size="76" font-weight="700">同一套代码，两种供电</text>
+    <text x="120" y="300" fill="#8B949E" font-size="32">结构一样，只换电源与待机策略</text>
+    <line x1="120" y1="340" x2="1800" y2="340" stroke="#21262D" stroke-width="2"/>
+
+    <!-- 表头 -->
+    <rect x="120" y="380" width="300" height="80" rx="10" fill="#0D1117"/>
+    <rect x="440" y="380" width="640" height="80" rx="10" fill="#1B2735" stroke="#58A6FF" stroke-width="2"/>
+    <rect x="1100" y="380" width="700" height="80" rx="10" fill="#16281C" stroke="#3FB950" stroke-width="2"/>
+    <text x="760" y="432" text-anchor="middle" fill="#58A6FF" font-size="34" font-weight="700">电池版</text>
+    <text x="1450" y="432" text-anchor="middle" fill="#3FB950" font-size="34" font-weight="700">插电版</text>
+
+    <!-- 行 -->
+    <g font-size="28">
+      <line x1="120" y1="500" x2="1800" y2="500" stroke="#21262D" stroke-width="2"/>
+      <text x="120" y="552" fill="#8B949E">供电</text>
+      <text x="460" y="552" fill="#E6EDF3">锂电池 + 升压，带电量检测</text>
+      <text x="1120" y="552" fill="#E6EDF3">DC 适配器 5V 直供，无电池</text>
+
+      <line x1="120" y1="590" x2="1800" y2="590" stroke="#21262D" stroke-width="2"/>
+      <text x="120" y="642" fill="#8B949E">能不能搬走</text>
+      <text x="460" y="642" fill="#E6EDF3">可以，随处摆放</text>
+      <text x="1120" y="642" fill="#E6EDF3">固定在桌面，连着线</text>
+
+      <line x1="120" y1="680" x2="1800" y2="680" stroke="#21262D" stroke-width="2"/>
+      <text x="120" y="732" fill="#8B949E">待机策略</text>
+      <text x="460" y="732" fill="#E6EDF3">两级休眠：先关外设，再停 I2S 与 WiFi</text>
+      <text x="1120" y="732" fill="#E6EDF3">只保留一级：熄屏 + 断舵机/灯带</text>
+
+      <line x1="120" y1="770" x2="1800" y2="770" stroke="#21262D" stroke-width="2"/>
+      <text x="120" y="822" fill="#8B949E">语音唤醒</text>
+      <text x="460" y="822" fill="#E6EDF3">二级休眠后失效，只剩触摸</text>
+      <text x="1120" y="822" fill="#3FB950" font-weight="600">全程可用（不停 I2S）</text>
+
+      <line x1="120" y1="860" x2="1800" y2="860" stroke="#21262D" stroke-width="2"/>
+      <text x="120" y="912" fill="#8B949E">适合谁</text>
+      <text x="460" y="912" fill="#E6EDF3">想带着走、当伴手礼</text>
+      <text x="1120" y="912" fill="#E6EDF3">长期放桌上当"桌面宠物"</text>
+    </g>
+
+    <rect x="120" y="945" width="1680" height="60" rx="10" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+    <text x="152" y="985" fill="#8B949E" font-size="26">
+      关键差别只有一个开关：APP_IDLE_DEEP_ENABLE —— 插电版关掉二级，语音唤醒就不会"越用越喊不醒"
+    </text>
+
+    <text x="1800" y="1060" text-anchor="end" fill="#6E7681" font-size="24">04</text>
+  </g>
+</svg>
